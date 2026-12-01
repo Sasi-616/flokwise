@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "/Assets/css/style.css";
+@import "../public/Assets/css/style.css";
 
 /* Refined 60/40 Desktop Hero Bento Proportions */
 @media (min-width: 52rem) {
