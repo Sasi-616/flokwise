@@ -6,25 +6,17 @@ import { ChevronCircle } from "../components/ChevronCircle";
 import { PricingRoiSection } from "../components/PricingRoiSection";
 import { useToast } from "../components/ToastContext";
 
-const STACK_PILLARS = [
-  {
-    summary:
-      "React 19, TypeScript, and Edge-cached Cloudflare Workers deliver sub-second payroll runs and instant Form 16 & payslip previews.",
-    title: "Frontend & Edge Runtime",
-    spec: "React 19 · TypeScript · Tailwind CSS v4 · Cloudflare Workers",
-  },
-  {
-    summary:
-      "Automated Indian statutory rules engine computes EPF ECR (#~#), ESIC, 28+ State PT slabs, and New/Old Regime TDS with zero manual spreadsheets.",
-    title: "Indian Statutory & Payroll Engine",
-    spec: "EPFO ECR · ESIC · State PT · Section 192 TDS · NEFT/IMPS",
-  },
-  {
-    summary:
-      "Bengaluru (BLR1) data residency with AES-256 encryption at rest, TLS 1.3 in transit, SOC 2 Type II controls, and Cashfree GST billing (SAC 998314).",
-    title: "Security, Residency & Payments",
-    spec: "BLR1 India Cloud · AES-256 · DPDP Act 2023 · Cashfree v3",
-  },
+const STACK_LOGOS = [
+  { name: "React 19", tag: "UI" },
+  { name: "TypeScript", tag: "TS" },
+  { name: "Cloudflare Workers", tag: "EDGE" },
+  { name: "Cashfree Payments", tag: "UPI / GST" },
+  { name: "EPFO ECR", tag: "PF" },
+  { name: "ESIC India", tag: "MED" },
+  { name: "HDFC · ICICI · SBI", tag: "NEFT" },
+  { name: "eSSL · ZKTeco", tag: "ADMS" },
+  { name: "Bengaluru BLR1", tag: "CLOUD" },
+  { name: "ISO 27001 · SOC 2", tag: "SEC" },
 ];
 
 export function HomePage() {
@@ -33,7 +25,6 @@ export function HomePage() {
   const [isNewRegime, setIsNewRegime] = useState(true);
   const [auditing, setAuditing] = useState(false);
   const [auditStatus, setAuditStatus] = useState("Auto-computed in 4.2s");
-  const [slideIdx, setSlideIdx] = useState(0);
   const [ctaEmail, setCtaEmail] = useState("");
   const [ctaError, setCtaError] = useState(false);
   const [confirmedEmail, setConfirmedEmail] = useState("");
@@ -75,8 +66,6 @@ export function HomePage() {
     setCtaEmail("");
     showToast("14-day free trial link sent!");
   };
-
-  const activePillar = STACK_PILLARS[slideIdx];
 
   const CheckSvg = () => (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
@@ -410,47 +399,28 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3c. Architecture & Tech Stack Showcase */}
-      <section className="section" style={{ paddingBlockEnd: 0 }}>
-        <div className="container">
-          <div style={{ marginBlockEnd: "1.5rem" }}>
-            <div className="editorial-kicker">03 / Architecture &amp; Stack</div>
-            <h2 className="section-title">Engineered for Indian payroll speed &amp; security</h2>
-          </div>
-
-          <div className="shanix-testimonial-box" aria-roledescription="carousel" aria-label="Flokwise architecture stack">
-            <blockquote style={{ margin: 0 }}>
-              <p className="shanix-quote-text">{activePillar.summary}</p>
-            </blockquote>
-            <div className="shanix-quote-footer">
-              <div className="quote-author">
-                <strong>{activePillar.title}</strong>
-                {activePillar.spec}
+      {/* 3c. Monochrome Tech, Compliance & Integration Logo Strip */}
+      <section className="stack-marquee-section" aria-label="Technology, banking, and statutory compliance integrations">
+        <div className="container" style={{ marginBottom: "1rem", textAlign: "center" }}>
+          <span style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#64748B" }}>
+            Powered by Modern Cloud, Indian Banking &amp; Statutory Infrastructure
+          </span>
+        </div>
+        <div className="stack-marquee-wrap">
+          <div className="stack-marquee-track">
+            {[...STACK_LOGOS, ...STACK_LOGOS].map((logo, idx) => (
+              <div key={`${logo.name}-${idx}`} className="stack-logo-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <path d="M8 12h8" />
+                  <path d="M12 8v8" />
+                </svg>
+                <span>{logo.name}</span>
+                <span style={{ fontSize: "0.65rem", fontWeight: 700, padding: "0.12rem 0.4rem", borderRadius: "9999px", border: "1px solid rgba(100,116,139,0.35)", letterSpacing: "0.04em" }}>
+                  {logo.tag}
+                </span>
               </div>
-              <div className="shanix-carousel-controls">
-                <span className="shanix-carousel-count">0{slideIdx + 1} / 0{STACK_PILLARS.length}</span>
-                <button
-                  type="button"
-                  className="shanix-carousel-btn"
-                  aria-label="Previous stack layer"
-                  onClick={() => setSlideIdx((i) => (i - 1 + STACK_PILLARS.length) % STACK_PILLARS.length)}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="15 18 9 12 15 6" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  className="shanix-carousel-btn js-t-next"
-                  aria-label="Next stack layer"
-                  onClick={() => setSlideIdx((i) => (i + 1) % STACK_PILLARS.length)}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

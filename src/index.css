@@ -28,3 +28,69 @@
     display: none;
   }
 }
+
+/* Monochrome Stack & Integration Logo Strip */
+.stack-marquee-section {
+  background: #FFFFFF;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 2.25rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.stack-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.stack-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  width: max-content;
+  animation: stackMarquee 32s linear infinite;
+}
+
+.stack-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.stack-logo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #64748B;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.stack-logo-item:hover {
+  opacity: 1;
+  color: #1E1B4B;
+}
+
+@keyframes stackMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
