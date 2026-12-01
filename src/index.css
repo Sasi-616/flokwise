@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "/Assets/css/style.css";
+
+/* Refined 60/40 Desktop Hero Bento Proportions */
+@media (min-width: 52rem) {
+  .hero-editorial .hero-command-grid {
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: 2.75rem;
+  }
+}
+
+.mac-bento-photo {
+  min-height: 11.5rem;
+}
+
+.mac-bento-chart-card {
+  min-height: 9.75rem;
+  padding: 1.45rem 1.6rem;
+}
+
+.mac-chart-bars {
+  height: 6rem;
+}
+
+@media (max-width: 40rem) {
+  .site-header .btn-ghost,
+  .site-header .mac-outline-pill {
+    display: none;
+  }
+}
