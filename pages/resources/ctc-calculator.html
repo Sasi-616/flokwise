@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Indian CTC to In-Hand Salary &amp; PF/ESI Calculator | Flokwise</title>
+  <meta name="description"
+    content="Calculate monthly in-hand take-home salary, EPF, ESIC, Professional Tax, and New Regime TDS from annual CTC in seconds.">
+  <link rel="icon" type="image/svg+xml" href="../../Assets/Logos/Favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../Assets/css/style.css">
+</head>
+
+<body>
+  </div>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="announcement-bar" style="background: #010205;">
+    <div class="container announcement-inner">
+      <span class="announcement-pill">NEW</span>
+      <span>Switching from spreadsheets or legacy HR? Get <strong>FREE 48-hour data migration</strong> + 14-day full
+        access.</span>
+      <a href="../../pages/product/demo.html"
+        style="color: #7DD3FC; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;">Book migration
+        &rsaquo;</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="brand-logo" href="../../index.html" aria-label="Flokwise Home">
+        <img src="../../Assets/Logos/Logo.svg" alt="Flokwise" class="brand-logo-img" width="124" height="38">
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle"
+          aria-controls="site-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../pages/product/payroll.html">Payroll &amp; Compliance</a></li>
+          <li><a href="../../pages/product/attendance.html">HR &amp; Attendance</a></li>
+          <li><a href="../../pages/resources/compare.html">Compare</a></li>
+          <li><a href="../../pages/product/pricing.html">Pricing</a></li>
+          <li><a href="../../pages/resources/docs.html">Docs</a></li>
+          <li class="nav-actions-mobile">
+            <a href="../../pages/auth/login.html" class="btn btn-secondary">Login</a>
+            <a href="../../pages/auth/signup.html" class="mac-outline-pill">Get started</a>
+            <button type="button" class="mac-bell-btn" popovertarget="fw-notif-popover"
+              aria-label="Latest Indian Govt. Compliance Updates">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </button>
+            <div id="fw-notif-popover" popover="auto" class="info-tooltip" style="max-inline-size:21rem;">
+              <div class="info-tooltip-card">
+                <strong>FY 2026�27 Compliance Updates</strong>
+                New Regime TDS slabs, EPFO ECR formats, and state PT rules are live and auto-updated in Flokwise.
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="../../pages/auth/login.html" class="btn btn-ghost">Login</a>
+        <a href="../../pages/auth/signup.html" class="mac-outline-pill">Get started</a>
+        <button type="button" class="mac-bell-btn" popovertarget="fw-notif-popover"
+          aria-label="Latest Indian Govt. Compliance Updates">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
+        <div id="fw-notif-popover" popover="auto" class="info-tooltip" style="max-inline-size:21rem;">
+          <div class="info-tooltip-card">
+            <strong>FY 2026�27 Compliance Updates</strong>
+            New Regime TDS slabs, EPFO ECR formats, and state PT rules are live and auto-updated in Flokwise.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><svg width="16" height="12" viewBox="0 0 24 18" aria-hidden="true"
+            style="border-radius:2px; box-shadow:0 0 0 1px rgba(15,23,42,0.12); vertical-align:-1px; flex-shrink:0;">
+            <rect width="24" height="6" fill="#FF9933" />
+            <rect y="6" width="24" height="6" fill="#FFFFFF" />
+            <rect y="12" width="24" height="6" fill="#138808" />
+            <circle cx="12" cy="9" r="2.2" fill="none" stroke="#000080" stroke-width="1" />
+          </svg> Free Indian HR &amp; Finance Tool</span>
+        <h1 class="page-hero-title">Indian CTC to In-Hand Salary &amp; PF/ESI Calculator</h1>
+        <p class="page-hero-sub">Instantly estimate monthly take-home pay, employer/employee EPF, Professional Tax, and
+          New Regime TDS.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container auth-grid">
+        <div class="auth-card">
+          <h2 style="font-size:1.35rem; margin-block-end:1.15rem;">Enter Salary Details</h2>
+          <div class="form-stack">
+            <div class="form-field">
+              <label for="calc-ctc" class="form-label">Annual CTC (INR)</label>
+              <input id="calc-ctc" type="number" class="form-control" value="1200000" min="100000" max="20000000"
+                step="25000">
+            </div>
+            <div class="form-field">
+              <label for="calc-pt" class="form-label">
+                Monthly Professional Tax (State PT)
+                <button type="button" class="info-popover-btn" popovertarget="tip-calc-pt"
+                  aria-describedby="tip-calc-pt" aria-label="Professional Tax info">i</button>
+              </label>
+              <div id="tip-calc-pt" popover="auto" role="tooltip" class="info-tooltip">
+                <div class="info-tooltip-card">
+                  <strong>State Professional Tax</strong>
+                  Deducted monthly based on employee work location state (₹0 in Delhi/Haryana/UP; up to ₹200–₹208/mo in
+                  KA, MH, TS, TN, WB).
+                </div>
+              </div>
+              <select id="calc-pt" class="form-control">
+                <option value="200">₹200 / mo (Karnataka / Maharashtra / Telangana)</option>
+                <option value="208">₹208 / mo (Tamil Nadu / West Bengal)</option>
+                <option value="0">₹0 / mo (Delhi NCR / Haryana / UP)</option>
+              </select>
+            </div>
+            <label class="form-check">
+              <input type="checkbox" switch id="calc-pf-cap" checked>
+              <span>Cap EPF at ₹1,800/mo statutory ceiling (12% of ₹15,000 Basic)</span>
+              <button type="button" class="info-popover-btn" popovertarget="tip-calc-epf"
+                aria-describedby="tip-calc-epf" aria-label="EPF statutory ceiling info">i</button>
+            </label>
+            <div id="tip-calc-epf" popover="auto" role="tooltip" class="info-tooltip">
+              <div class="info-tooltip-card">
+                <strong>EPF ₹15,000 Wage Ceiling</strong>
+                Under EPFO rules, employers &amp; employees can cap mandatory 12% PF at ₹15,000/mo Basic (₹1,800/mo) or
+                contribute 12% on actual Basic.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card" style="background: linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 100%);">
+          <h2 style="font-size:1.35rem; margin-block-end:1.15rem;">Estimated Monthly Breakdown</h2>
+          <div class="line-item-row"><span>Gross Monthly Salary</span><strong id="out-gross">₹98,200</strong></div>
+          <div class="line-item-row"><span>Employee EPF Contribution</span><strong id="out-pf"
+              style="color:var(--danger-600);">- ₹1,800</strong></div>
+          <div class="line-item-row"><span>State Professional Tax (PT)</span><strong id="out-pt"
+              style="color:var(--danger-600);">- ₹200</strong></div>
+          <div class="line-item-row"><span>Estimated Monthly TDS (New Regime)</span><strong id="out-tds"
+              style="color:var(--danger-600);">- ₹4,583</strong></div>
+          <div class="line-item-row"
+            style="background:var(--emerald-50); border-color:var(--emerald-100); margin-block-start:0.75rem;">
+            <strong style="color:var(--emerald-700);">Estimated In-Hand Take-Home</strong>
+            <strong id="out-inhand" style="color:var(--emerald-700); font-size:1.25rem;">₹91,617 / mo</strong>
+          </div>
+          <div style="margin-block-start:1.5rem;">
+            <a href="../../pages/auth/signup.html" class="btn btn-primary" style="width:100%;">Automate This Payroll in
+              Flokwise</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../../index.html" aria-label="Flokwise Home">
+            <img src="../../Assets/Logos/Logo.svg" alt="Flokwise" class="brand-logo-img" width="117" height="36"
+              style="height: 2.15rem;">
+          </a>
+          <p class="footer-tagline">Enterprise-grade Indian payroll, statutory compliance, and HR automation—at
+            transparent flat pricing.</p>
+          <p style="margin-block-start: 0.9rem; font-size: 0.85rem; color: var(--slate-600);">
+            A product by <a href="https://shanixdigitaltechnologies.in/" target="_blank" rel="noopener noreferrer"
+              style="color: var(--violet-600); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">Shanix
+              Digital Technologies</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Product</h3>
+          <ul class="footer-links">
+            <li><a href="../../pages/product/payroll.html">PF, ESI, PT &amp; TDS Payroll</a></li>
+            <li><a href="../../pages/product/attendance.html">GPS &amp; Biometric Attendance</a></li>
+            <li><a href="../../pages/product/core-hr.html">Core HR &amp; Self-Service</a></li>
+            <li><a href="../../pages/resources/compare.html">Flokwise vs. Keka / greytHR</a></li>
+            <li><a href="../../pages/product/pricing.html">Pricing &amp; ROI Calculator</a></li>
+            <li><a href="../../pages/resources/ctc-calculator.html">Free CTC Salary Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Onboarding &amp; Support</h3>
+          <ul class="footer-links">
+            <li><a href="../../pages/product/demo.html">Book Demo &amp; 48h Migration</a></li>
+            <li><a href="../../pages/resources/docs.html">Help Center &amp; Docs</a></li>
+            <li><a href="../../pages/resources/status.html">System Status (99.9%)</a></li>
+            <li><a href="../../pages/resources/contact.html">Contact &amp; Support</a></li>
+            <li><a href="../../pages/auth/signup.html">Start 14-Day Free Trial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Security &amp; Legal</h3>
+          <ul class="footer-links">
+            <li><a href="../../pages/legal/security.html">Security &amp; Data Protection</a></li>
+            <li><a href="../../pages/legal/privacy.html">Privacy Policy &amp; DPDP Notice</a></li>
+            <li><a href="../../pages/legal/terms.html">Terms of Service &amp; SLA</a></li>
+            <li><a href="../../pages/legal/refund-policy.html">Refund &amp; Cancellation Policy</a></li>
+            <li><a href="../../pages/legal/dpa.html">Data Processing Agreement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <a href="https://shanixdigitaltechnologies.in/" target="_blank" rel="noopener noreferrer"
+            style="color: var(--royal-indigo); font-weight: 600;">Shanix Digital Technologies</a>. All rights
+          reserved.</span>
+        <span style="display:inline-flex; align-items:center; gap:0.45rem;"><svg width="16" height="12"
+            viewBox="0 0 24 18" aria-hidden="true"
+            style="border-radius:2px; box-shadow:0 0 0 1px rgba(15,23,42,0.12); vertical-align:-1px; flex-shrink:0;">
+            <rect width="24" height="6" fill="#FF9933" />
+            <rect y="6" width="24" height="6" fill="#FFFFFF" />
+            <rect y="12" width="24" height="6" fill="#138808" />
+            <circle cx="12" cy="9" r="2.2" fill="none" stroke="#000080" stroke-width="1" />
+          </svg> Flokwise &bull; Built for Indian SMBs</span>
+      </div>
+    </div>
+  </footer>
+  <div class="flok-toast" id="flok-toast" role="status" aria-live="polite"></div>
+  <script src="../../Assets/js/main.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const ctcEl = document.getElementById("calc-ctc");
+      const ptEl = document.getElementById("calc-pt");
+      const capEl = document.getElementById("calc-pf-cap");
+      const fmt = (v) => "₹" + Math.round(v).toLocaleString("en-IN");
+
+      const recalc = () => {
+        const ctc = Math.max(120000, Number(ctcEl.value) || 0);
+        const pt = Number(ptEl.value) || 0;
+        const basicMonthly = (ctc * 0.4) / 12;
+        const empPf = capEl.checked ? Math.min(1800, basicMonthly * 0.12) : basicMonthly * 0.12;
+        const grossMonthly = (ctc / 12) - empPf;
+        const taxableAnnual = Math.max(0, ctc - 75000 - empPf * 12);
+        let annualTax = 0;
+        if (taxableAnnual > 1200000) {
+          annualTax = (taxableAnnual - 1200000) * 0.15 + 60000;
+        }
+        const monthlyTds = annualTax / 12;
+        const inHand = Math.max(0, grossMonthly - empPf - pt - monthlyTds);
+
+        document.getElementById("out-gross").textContent = fmt(grossMonthly);
+        document.getElementById("out-pf").textContent = "- " + fmt(empPf);
+        document.getElementById("out-pt").textContent = "- " + fmt(pt);
+        document.getElementById("out-tds").textContent = "- " + fmt(monthlyTds);
+        document.getElementById("out-inhand").textContent = fmt(inHand) + " / mo";
+      };
+
+      [ctcEl, ptEl, capEl].forEach((el) => el.addEventListener("input", recalc));
+      recalc();
+    });
+  </script>
+</body>
+
+</html>
