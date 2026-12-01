@@ -2767,11 +2767,16 @@ dialog.flok-dialog[open]:not([data-closing])::backdrop {
   color: #010205;
 }
 
+.mac-bento-photo-wrap {
+  position: relative;
+}
+
 .mac-bento-photo {
   padding: 0;
   overflow: hidden;
   position: relative;
-  min-height: 12.5rem;
+  height: 100%;
+  min-height: 13.5rem;
   background: #010205;
   border-radius: 1.25rem;
   border-top-left-radius: 6.5rem;
@@ -2779,24 +2784,38 @@ dialog.flok-dialog[open]:not([data-closing])::backdrop {
 
 .mac-bento-trend-badge {
   position: absolute;
-  inset-block-start: 0.85rem;
-  inset-inline-end: 0.85rem;
-  width: 3rem;
-  height: 3rem;
+  inset-block-start: -1.15rem;
+  inset-inline-end: 1.25rem;
+  width: 3.65rem;
+  height: 3.65rem;
   border-radius: 50%;
   background: #1E1B4B;
   color: #38BDF8;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px rgba(1, 2, 5, 0.35);
+  z-index: 3;
+  box-shadow: 0 12px 28px rgba(1, 2, 5, 0.35);
+}
+
+.mac-bento-stat {
+  background: #ECECEC;
+  border: 0;
+  box-shadow: none;
+  padding: 1.45rem;
+}
+
+.mac-bento-stat .shanix-progress-track {
+  height: 4px;
+  background: #D9D9D9;
 }
 
 .mac-bento-chart-card {
   grid-column: 1 / -1;
+  min-height: 10.75rem;
   background: radial-gradient(circle at 85% 25%, rgba(2, 132, 199, 0.28), transparent 55%), #0F172A;
   color: #FFFFFF;
   border-radius: 1.35rem;
-  padding: 1.35rem 1.5rem;
+  padding: 1.65rem 1.75rem;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -2824,13 +2843,13 @@ dialog.flok-dialog[open]:not([data-closing])::backdrop {
 .mac-chart-bars {
   display: flex;
   align-items: flex-end;
-  gap: 0.6rem;
-  height: 5.5rem;
+  gap: 0.7rem;
+  height: 7rem;
 }
 
 .mac-chart-bar {
-  width: 2.35rem;
-  border-radius: 0.4rem 0.4rem 0 0;
+  width: 2.75rem;
+  border-radius: 0.45rem 0.45rem 0 0;
 }
 
 .mac-about-grid {
