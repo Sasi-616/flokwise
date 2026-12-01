@@ -6,24 +6,24 @@ import { ChevronCircle } from "../components/ChevronCircle";
 import { PricingRoiSection } from "../components/PricingRoiSection";
 import { useToast } from "../components/ToastContext";
 
-const TESTIMONIALS = [
+const STACK_PILLARS = [
   {
-    quote:
-      '"Moving 65 staff off Excel took one weekend. Our EPF ECR, Karnataka PT, and HDFC NEFT payout file now take 10 minutes instead of two days."',
-    author: "Raghavendra Kulkarni",
-    role: "Founder, Bengaluru SaaS (65 Employees)",
+    summary:
+      "React 19, TypeScript, and Edge-cached Cloudflare Workers deliver sub-second payroll runs and instant Form 16 & payslip previews.",
+    title: "Frontend & Edge Runtime",
+    spec: "React 19 · TypeScript · Tailwind CSS v4 · Cloudflare Workers",
   },
   {
-    quote:
-      '"Our shop-floor eSSL biometric machines and field sales GPS check-ins sync directly into LOP calculations—zero manual muster-roll edits."',
-    author: "Meenakshi Deshmukh",
-    role: "HR Lead, Pune Auto Components (140 Employees)",
+    summary:
+      "Automated Indian statutory rules engine computes EPF ECR (#~#), ESIC, 28+ State PT slabs, and New/Old Regime TDS with zero manual spreadsheets.",
+    title: "Indian Statutory & Payroll Engine",
+    spec: "EPFO ECR · ESIC · State PT · Section 192 TDS · NEFT/IMPS",
   },
   {
-    quote:
-      '"As a CA firm handling 18 SMB clients, having Union Budget TDS slabs and Form 24Q summaries auto-updated saves our audit team hours every quarter."',
-    author: "CA Siddharth Shah",
-    role: "Partner, Mumbai Tax & Advisory",
+    summary:
+      "Bengaluru (BLR1) data residency with AES-256 encryption at rest, TLS 1.3 in transit, SOC 2 Type II controls, and Cashfree GST billing (SAC 998314).",
+    title: "Security, Residency & Payments",
+    spec: "BLR1 India Cloud · AES-256 · DPDP Act 2023 · Cashfree v3",
   },
 ];
 
@@ -76,7 +76,7 @@ export function HomePage() {
     showToast("14-day free trial link sent!");
   };
 
-  const activeQuote = TESTIMONIALS[slideIdx];
+  const activePillar = STACK_PILLARS[slideIdx];
 
   const CheckSvg = () => (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
@@ -410,30 +410,30 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3c. MAC-Style Interactive Testimonial Carousel */}
+      {/* 3c. Architecture & Tech Stack Showcase */}
       <section className="section" style={{ paddingBlockEnd: 0 }}>
         <div className="container">
           <div style={{ marginBlockEnd: "1.5rem" }}>
-            <div className="editorial-kicker">03 / Customer Proof</div>
-            <h2 className="section-title">Trusted on the 30th of every month</h2>
+            <div className="editorial-kicker">03 / Architecture &amp; Stack</div>
+            <h2 className="section-title">Engineered for Indian payroll speed &amp; security</h2>
           </div>
 
-          <div className="shanix-testimonial-box" aria-roledescription="carousel" aria-label="Customer testimonials">
+          <div className="shanix-testimonial-box" aria-roledescription="carousel" aria-label="Flokwise architecture stack">
             <blockquote style={{ margin: 0 }}>
-              <p className="shanix-quote-text">{activeQuote.quote}</p>
+              <p className="shanix-quote-text">{activePillar.summary}</p>
             </blockquote>
             <div className="shanix-quote-footer">
               <div className="quote-author">
-                <strong>{activeQuote.author}</strong>
-                {activeQuote.role}
+                <strong>{activePillar.title}</strong>
+                {activePillar.spec}
               </div>
               <div className="shanix-carousel-controls">
-                <span className="shanix-carousel-count">0{slideIdx + 1} / 0{TESTIMONIALS.length}</span>
+                <span className="shanix-carousel-count">0{slideIdx + 1} / 0{STACK_PILLARS.length}</span>
                 <button
                   type="button"
                   className="shanix-carousel-btn"
-                  aria-label="Previous testimonial"
-                  onClick={() => setSlideIdx((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
+                  aria-label="Previous stack layer"
+                  onClick={() => setSlideIdx((i) => (i - 1 + STACK_PILLARS.length) % STACK_PILLARS.length)}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="15 18 9 12 15 6" />
@@ -442,8 +442,8 @@ export function HomePage() {
                 <button
                   type="button"
                   className="shanix-carousel-btn js-t-next"
-                  aria-label="Next testimonial"
-                  onClick={() => setSlideIdx((i) => (i + 1) % TESTIMONIALS.length)}
+                  aria-label="Next stack layer"
+                  onClick={() => setSlideIdx((i) => (i + 1) % STACK_PILLARS.length)}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="9 18 15 12 9 6" />

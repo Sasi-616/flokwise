@@ -340,7 +340,7 @@ export const SignupPage: React.FC = () => {
                   id="signup-name"
                   type="text"
                   className={`form-control${errors.fullName ? ' is-error' : ''}`}
-                  placeholder="Raghavendra Kulkarni"
+                  placeholder="Your Full Name"
                   value={fullName}
                   onChange={(e) => {
                     setFullName(e.target.value);
