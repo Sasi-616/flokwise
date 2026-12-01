@@ -7,16 +7,99 @@ import { PricingRoiSection } from "../components/PricingRoiSection";
 import { useToast } from "../components/ToastContext";
 
 const STACK_LOGOS = [
-  { name: "React 19", tag: "UI" },
-  { name: "TypeScript", tag: "TS" },
-  { name: "Cloudflare Workers", tag: "EDGE" },
-  { name: "Cashfree Payments", tag: "UPI / GST" },
-  { name: "EPFO ECR", tag: "PF" },
-  { name: "ESIC India", tag: "MED" },
-  { name: "HDFC · ICICI · SBI", tag: "NEFT" },
-  { name: "eSSL · ZKTeco", tag: "ADMS" },
-  { name: "Bengaluru BLR1", tag: "CLOUD" },
-  { name: "ISO 27001 · SOC 2", tag: "SEC" },
+  {
+    name: "React",
+    icon: (
+      <svg width="24" height="24" viewBox="-11.5 -10.23174 23 20.46348" fill="none" aria-hidden="true">
+        <circle cx="0" cy="0" r="2.05" fill="currentColor" />
+        <g stroke="currentColor" strokeWidth="1.2">
+          <ellipse rx="11" ry="4.2" />
+          <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+          <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+        </g>
+      </svg>
+    ),
+  },
+  {
+    name: "TypeScript",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="3.5" />
+        <path d="M10.5 11.2H8.2v7.3H6.5v-7.3H4.2V9.7h6.3v1.5zm1.4 5.7c.6.4 1.4.6 2.1.6.9 0 1.4-.3 1.4-.9 0-.5-.4-.8-1.5-1.1-1.5-.4-2.3-1-2.3-2.2 0-1.3 1-2.2 2.7-2.2.9 0 1.7.2 2.2.5l-.5 1.3c-.4-.2-1-.4-1.7-.4-.8 0-1.2.3-1.2.8 0 .5.4.8 1.5 1.1 1.5.4 2.3 1 2.3 2.3 0 1.3-1 2.3-2.9 2.3-1 0-1.9-.3-2.5-.6l.4-1.5z" fill="#FFFFFF" />
+      </svg>
+    ),
+  },
+  {
+    name: "Vite",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 21L3 5.5 12 8l9-2.5L12 21z" />
+        <path d="M13 3l-2.5 6.5h3L11.5 15" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "Tailwind CSS",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.39 10.84 14.53 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.16 14.47 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.39 16.84 9.53 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.16 9.47 12 7 12z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Cloudflare",
+    icon: (
+      <svg width="26" height="22" viewBox="0 0 28 20" fill="currentColor" aria-hidden="true">
+        <path d="M21.4 9.1a5.4 5.4 0 0 0-10.3-1.6A3.9 3.9 0 0 0 5.4 10a4 4 0 0 0-4.4 4c0 2.2 1.8 4 4 4h16.2a4.6 4.6 0 0 0 .2-8.9z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Cashfree",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="M3 10h18" />
+        <path d="M8 15h4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "HDFC Bank",
+    icon: (
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3 3h8v3H6v5H3V3zm10 0h8v8h-3V6h-5V3zM3 13h3v5h5v3H3v-8zm15 0h3v8h-8v-3h5v-5zM9.5 9.5h5v5h-5v-5z" />
+      </svg>
+    ),
+  },
+  {
+    name: "ICICI Bank",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
+        <path d="M12 3l8 4v5c0 4.8-3.4 8.7-8 9.9-4.6-1.2-8-5.1-8-9.9V7l8-4z" />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    name: "EPFO ECR",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9 9h6M9 12h5M10 12c2.2 0 3.5 1.1 3.5 2.5S12.2 17 10 17l3.5 2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "eSSL · ZKTeco",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+        <path d="M12 11a2 2 0 0 1 2 2c0 2.5-.5 4.5-1.5 6" />
+        <path d="M8.5 13a3.5 3.5 0 0 1 7 0c0 3-1 5.5-2.5 7.5" />
+        <path d="M5.5 12a6.5 6.5 0 0 1 13 0c0 3.5-1.2 6.5-3 8.5" />
+      </svg>
+    ),
+  },
 ];
 
 export function HomePage() {
@@ -410,15 +493,8 @@ export function HomePage() {
           <div className="stack-marquee-track">
             {[...STACK_LOGOS, ...STACK_LOGOS].map((logo, idx) => (
               <div key={`${logo.name}-${idx}`} className="stack-logo-item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <path d="M8 12h8" />
-                  <path d="M12 8v8" />
-                </svg>
+                {logo.icon}
                 <span>{logo.name}</span>
-                <span style={{ fontSize: "0.65rem", fontWeight: 700, padding: "0.12rem 0.4rem", borderRadius: "9999px", border: "1px solid rgba(100,116,139,0.35)", letterSpacing: "0.04em" }}>
-                  {logo.tag}
-                </span>
               </div>
             ))}
           </div>
