@@ -94,3 +94,198 @@
     width: auto;
   }
 }
+
+/* ==========================================================================
+   Subpage Utilities, Forms, Cards, Auth Split Shell & Compare Matrix
+   ========================================================================== */
+.text-lead {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.form-control.is-error {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.auth-shell .field-error,
+.form-group .field-error {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #DC2626;
+  margin-top: 0.35rem;
+}
+
+/* Split Auth Shell (Login & Signup) */
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 100vh;
+  background: #FFFFFF;
+}
+
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  background: #FFFFFF;
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-heading {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.auth-sub {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 1.85rem;
+}
+
+.auth-showcase-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 2.75rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 48%),
+    radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.2), transparent 52%),
+    #010205;
+  color: #FFFFFF;
+}
+
+.auth-showcase-content {
+  width: 100%;
+  max-width: 480px;
+}
+
+.auth-device-frame {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 56rem) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-form-panel {
+    padding: 2.25rem 1.25rem;
+  }
+  .auth-showcase-panel {
+    padding: 2.5rem 1.25rem;
+  }
+}
+
+/* Compare Matrix Tabs & Table */
+.compare-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.compare-tab {
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.compare-tab:hover {
+  border-color: #0284C7;
+  color: var(--text-primary);
+}
+
+.compare-tab.active {
+  background: #010205;
+  border-color: #010205;
+  color: #FFFFFF;
+}
+
+.matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.9rem;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 1rem 1.15rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.matrix-table thead th {
+  background: #F8FAFC;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.matrix-table th.col-flokwise,
+.matrix-table td.col-flokwise {
+  background: rgba(2, 132, 199, 0.06);
+  color: #1E1B4B;
+}
+
+.matrix-table thead th.col-flokwise {
+  background: #1E1B4B;
+  color: #FFFFFF;
+}
+
+.matrix-table tbody tr:last-child td {
+  border-bottom: none;
+}
