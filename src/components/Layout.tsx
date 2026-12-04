@@ -72,9 +72,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link to="/pages/auth/login.html" className="btn btn-ghost hidden sm:inline-flex">
+            <a href="https://app.flokwise.in" className="btn btn-ghost hidden sm:inline-flex">
               Login
-            </Link>
+            </a>
             <Link to="/pages/auth/signup.html" className="mac-outline-pill hidden sm:inline-flex">
               Get started
             </Link>
@@ -156,13 +156,13 @@ export function Layout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <div className="pt-3 flex gap-2">
-              <Link
-                to="/pages/auth/login.html"
+              <a
+                href="https://app.flokwise.in"
                 onClick={() => setMobileOpen(false)}
                 className="btn btn-secondary flex-1 justify-center"
               >
                 Login
-              </Link>
+              </a>
               <Link
                 to="/pages/auth/signup.html"
                 onClick={() => setMobileOpen(false)}

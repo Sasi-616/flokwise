@@ -35,6 +35,10 @@ export const LoginPage: React.FC = () => {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    window.location.replace('https://app.flokwise.in');
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: { email?: string; password?: string } = {};
@@ -324,9 +328,9 @@ export const SignupPage: React.FC = () => {
             <Link to="/" className="brand-lockup" aria-label="Flokwise Home">
               <img src="/Assets/Logos/Logo.svg" alt="Flokwise" style={{ height: '32px', width: 'auto' }} />
             </Link>
-            <Link to="/pages/auth/login.html" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0284C7' }}>
+            <a href="https://app.flokwise.in" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0284C7' }}>
               Already have an account? Log in
-            </Link>
+            </a>
           </div>
 
           <h1 className="auth-heading">Start your 14-day free trial</h1>
