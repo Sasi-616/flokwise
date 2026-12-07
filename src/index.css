@@ -96,8 +96,53 @@
 }
 
 /* ==========================================================================
-   Subpage Utilities, Forms, Cards, Auth Split Shell & Compare Matrix
+   Subpage Utilities, Design Tokens, Badges, Forms, Cards & Auth Split Shell
    ========================================================================== */
+:root {
+  --border: #E6E6E6;
+  --text-primary: #1E1B4B;
+  --text-secondary: #4B5563;
+  --text-muted: #595E64;
+  --bg-muted: #F4F4F4;
+}
+
+.section-sm {
+  padding-block: clamp(2.75rem, 4.5vw, 4rem);
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 9999px;
+  background: var(--violet-50);
+  border: 1px solid var(--violet-100);
+  color: var(--royal-indigo);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn-dark-cta {
+  background: #010205;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  padding: 0.72rem 0.75rem 0.72rem 1.35rem;
+  gap: 0.75rem;
+  font-weight: 600;
+  border: 1px solid #010205;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.btn-dark-cta:hover {
+  background: #1E1B4B;
+  border-color: #1E1B4B;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
 .text-lead {
   font-size: clamp(1rem, 1.35vw, 1.15rem);
   line-height: 1.65;
@@ -427,18 +472,12 @@
 
 .timeline-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   margin-top: 2rem;
 }
 
-@media (max-width: 52rem) {
-  .timeline-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 32rem) {
+@media (max-width: 34rem) {
   .timeline-strip {
     grid-template-columns: 1fr;
   }

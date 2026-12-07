@@ -598,9 +598,7 @@ export const CoreHrPage: React.FC = () => {
 export const PricingPage: React.FC = () => (
   <Layout>
     <ProductSubnav />
-    <div style={{ paddingTop: '1.5rem' }}>
-      <PricingRoiSection />
-    </div>
+    <PricingRoiSection />
     <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)' }}>
       <div className="container">
         <div style={{ maxWidth: '42rem', marginBottom: '2rem' }}>
