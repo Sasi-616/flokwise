@@ -175,12 +175,12 @@ export function HomePage() {
             </p>
 
             <div className="hero-ctas">
-              <Link to="/pages/auth/signup.html" className="btn btn-primary btn-lg hero-pill-primary">
+              <Link to="/signup" className="btn btn-primary btn-lg hero-pill-primary">
                 <span>Start 14-Day Free Trial</span>
                 <ChevronCircle />
               </Link>
               <Link
-                to="/pages/product/demo.html"
+                to="/demo"
                 style={{ fontWeight: 600, color: "#010205", textDecoration: "underline", textUnderlineOffset: "4px" }}
               >
                 Book a 15-Min Demo
@@ -277,7 +277,7 @@ export function HomePage() {
                   <span className="cell-tag">EPF / ESIC / PT</span>
                   <span className="cell-tag">NEFT</span>
                 </div>
-                <Link to="/pages/product/payroll.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
+                <Link to="/payroll" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Details &rarr;
                 </Link>
               </div>
@@ -321,7 +321,7 @@ export function HomePage() {
                   <span className="cell-tag">ATS Pipeline</span>
                   <span className="cell-tag">Referrals</span>
                 </div>
-                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
+                <Link to="/core-hr" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Explore &rarr;
                 </Link>
               </div>
@@ -340,7 +340,7 @@ export function HomePage() {
                   <span className="cell-tag">Goal Tracking</span>
                   <span className="cell-tag">Awards</span>
                 </div>
-                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
+                <Link to="/core-hr" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Explore &rarr;
                 </Link>
               </div>
@@ -361,7 +361,7 @@ export function HomePage() {
                   <span className="cell-tag">Assets</span>
                   <span className="cell-tag">ESS Portal</span>
                 </div>
-                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
+                <Link to="/core-hr" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Explore &rarr;
                 </Link>
               </div>
@@ -381,7 +381,7 @@ export function HomePage() {
                   <span className="cell-tag">Gratuity</span>
                   <span className="cell-tag">F&amp;F Exit</span>
                 </div>
-                <Link to="/pages/product/attendance.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
+                <Link to="/attendance" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Attendance &rarr;
                 </Link>
               </div>
@@ -402,11 +402,11 @@ export function HomePage() {
               Flokwise automatically ingests attendance logs, validates PAN/UAN/ESIC rules, flags anomalies before payout, and outputs 100% compliant payslips and NEFT files.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem" }}>
-              <Link to="/pages/product/payroll.html" className="btn btn-primary btn-lg btn-pill-cta">
+              <Link to="/payroll" className="btn btn-primary btn-lg btn-pill-cta">
                 <span>Explore Payroll Engine</span>
                 <ChevronCircle />
               </Link>
-              <Link to="/pages/product/core-hr.html" className="btn btn-secondary btn-lg btn-pill-cta">
+              <Link to="/core-hr" className="btn btn-secondary btn-lg btn-pill-cta">
                 <span>Explore Core HR &amp; ATS</span>
                 <ChevronCircle />
               </Link>
@@ -571,7 +571,7 @@ export function HomePage() {
             </table>
           </div>
           <div style={{ textAlign: "center", marginBlockStart: "1.75rem" }}>
-            <Link to="/pages/resources/compare.html" className="mac-outline-pill">
+            <Link to="/compare" className="mac-outline-pill">
               Explore Full Matrix vs. Keka, greytHR &amp; Zoho &rarr;
             </Link>
           </div>
@@ -615,8 +615,8 @@ export function HomePage() {
                   Everything finance and HR teams ask before migrating from Excel, Keka, or greytHR.
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "1.25rem", flexWrap: "wrap" }}>
-                  <Link to="/pages/resources/docs.html" className="mac-outline-pill">More Questions</Link>
-                  <Link to="/pages/resources/contact.html" style={{ fontWeight: 600, color: "#010205", textDecoration: "underline", textUnderlineOffset: "4px" }}>
+                  <Link to="/docs" className="mac-outline-pill">More Questions</Link>
+                  <Link to="/contact" style={{ fontWeight: 600, color: "#010205", textDecoration: "underline", textUnderlineOffset: "4px" }}>
                     Contact Us
                   </Link>
                 </div>
@@ -658,7 +658,7 @@ export function HomePage() {
         <div className="container">
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "1.25rem", marginBlockEnd: "2rem" }}>
             <h2 className="section-title" style={{ maxWidth: "34rem" }}>Payroll Tools &amp; Guides Built for Indian Finance Teams</h2>
-            <Link to="/pages/resources/docs.html" className="mac-outline-pill">See more</Link>
+            <Link to="/docs" className="mac-outline-pill">See more</Link>
           </div>
 
           <div className="mac-resource-grid">
@@ -668,7 +668,7 @@ export function HomePage() {
                 <h3 style={{ fontSize: "1.35rem", marginBlock: "1rem 0.65rem" }}>Recruitment, Appraisals, Assets &amp; Exit</h3>
                 <p style={{ fontSize: "0.9rem", color: "var(--slate-500)" }}>Manage job pipelines, KPIs, goal tracking, company assets, contracts, and F&amp;F settlements in one workspace.</p>
               </div>
-              <Link to="/pages/product/core-hr.html" className="mac-resource-arrow" aria-label="Explore Core HR &amp; ATS">
+              <Link to="/core-hr" className="mac-resource-arrow" aria-label="Explore Core HR &amp; ATS">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
               </Link>
             </article>
@@ -679,7 +679,7 @@ export function HomePage() {
                 <h3 style={{ fontSize: "1.35rem", marginBlock: "1rem 0.65rem" }}>Flokwise vs. Keka, greytHR &amp; Zoho Payroll</h3>
                 <p style={{ fontSize: "0.9rem", color: "var(--slate-500)" }}>See how flat-tier pricing saves ₹30,000+ annually without sacrificing EPF, ESIC, PT, or biometric sync.</p>
               </div>
-              <Link to="/pages/resources/compare.html" className="mac-resource-arrow" aria-label="Read Comparison">
+              <Link to="/compare" className="mac-resource-arrow" aria-label="Read Comparison">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
               </Link>
             </article>
@@ -690,7 +690,7 @@ export function HomePage() {
                 <h3 style={{ fontSize: "1.35rem", marginBlock: "1rem 0.65rem" }}>State-Wise PT, EPF ECR &amp; Form 16 Checklist</h3>
                 <p style={{ fontSize: "0.9rem", color: "var(--slate-500)" }}>How Flokwise automatically updates your payroll rules whenever Indian Government circulars change.</p>
               </div>
-              <Link to="/pages/product/payroll.html" className="mac-resource-arrow" aria-label="Explore Payroll Compliance">
+              <Link to="/payroll" className="mac-resource-arrow" aria-label="Explore Payroll Compliance">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
               </Link>
             </article>

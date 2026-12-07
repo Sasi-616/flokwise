@@ -32,7 +32,7 @@ export const ConsentBanner: React.FC = () => {
       <div className="dpdp-consent-inner">
         <p className="dpdp-consent-text">
           We use essential session storage and edge telemetry to keep Flokwise secure in Bengaluru (BLR1). Read our{' '}
-          <Link to="/pages/legal/privacy.html" style={{ textDecoration: 'underline', fontWeight: 600 }}>
+          <Link to="/privacy" style={{ textDecoration: 'underline', fontWeight: 600 }}>
             DPDP Privacy Notice
           </Link>
           .

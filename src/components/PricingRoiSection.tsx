@@ -124,7 +124,7 @@ export function PricingRoiSection({ showHeader = true }: { showHeader?: boolean 
                   ))}
                 </ul>
                 <Link
-                  to={`/pages/auth/signup.html?plan=${tier.key}&billing=${cycle}`}
+                  to={`/signup?plan=${tier.key}&billing=${cycle}`}
                   className={isPopular ? "btn btn-primary" : "btn btn-secondary"}
                 >
                   <span>Start 14-Day Free Trial</span>

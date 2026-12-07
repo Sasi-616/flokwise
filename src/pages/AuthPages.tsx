@@ -74,7 +74,7 @@ export const LoginPage: React.FC = () => {
               }}
             >
               <strong>Credentials validated for {email}.</strong> Our Bengaluru onboarding team activates new tenant workspaces within 24 hours—or{' '}
-              <Link to="/pages/product/demo.html" style={{ textDecoration: 'underline', fontWeight: 700 }}>
+              <Link to="/demo" style={{ textDecoration: 'underline', fontWeight: 700 }}>
                 book a 15-min migration call
               </Link>
               .
@@ -160,7 +160,7 @@ export const LoginPage: React.FC = () => {
 
           <p style={{ marginTop: '1.75rem', fontSize: '0.9rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
             New to Flokwise?{' '}
-            <Link to="/pages/auth/signup.html" style={{ fontWeight: 700, color: '#0369A1' }}>
+            <Link to="/signup" style={{ fontWeight: 700, color: '#0369A1' }}>
               Start your 14-day free trial &rarr;
             </Link>
           </p>
@@ -371,7 +371,7 @@ export const SignupPage: React.FC = () => {
             <Link to="/" className="brand-lockup" aria-label="Flokwise Home">
               <img src="/Assets/Logos/Logo.svg" alt="Flokwise" style={{ height: '32px', width: 'auto' }} />
             </Link>
-            <Link to="/pages/auth/login.html" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0369A1' }}>
+            <Link to="/login" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0369A1' }}>
               Already have an account? Log in
             </Link>
           </div>
@@ -400,7 +400,7 @@ export const SignupPage: React.FC = () => {
                 Your <strong>{pricing.planObj.name} ({pricing.planObj.bracketLabel})</strong> trial workspace request for <strong>{workEmail}</strong> has been logged. Our Bengaluru onboarding team will email your workspace URL and 48-hour Excel/Keka migration checklist.
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <Link to="/pages/product/payroll.html" className="btn btn-primary">
+                <Link to="/payroll" className="btn btn-primary">
                   Explore Payroll Engine
                 </Link>
                 <button
@@ -567,8 +567,8 @@ export const SignupPage: React.FC = () => {
                     style={{ marginTop: '0.2rem', accentColor: '#0284C7' }}
                   />
                   <span>
-                    I agree to the <Link to="/pages/legal/terms.html" style={{ color: '#0369A1', fontWeight: 600 }}>Terms of Service</Link> and{' '}
-                    <Link to="/pages/legal/privacy.html" style={{ color: '#0369A1', fontWeight: 600 }}>Privacy Policy</Link> (DPDP Act 2023 notice).
+                    I agree to the <Link to="/terms" style={{ color: '#0369A1', fontWeight: 600 }}>Terms of Service</Link> and{' '}
+                    <Link to="/privacy" style={{ color: '#0369A1', fontWeight: 600 }}>Privacy Policy</Link> (DPDP Act 2023 notice).
                   </span>
                 </label>
                 {errors.termsAccepted && <p className="field-error">{errors.termsAccepted}</p>}

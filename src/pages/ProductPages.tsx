@@ -54,11 +54,11 @@ export const PayrollPage: React.FC = () => {
                 Configure Basic, HRA, Allowances, Commissions, Loans, Saturation Deductions, and Overtime—then auto-compute EPF ECR, ESIC, 28+ state Professional Tax slabs, and TDS with instant HDFC/ICICI/SBI NEFT bank files.
               </p>
               <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-                <Link to="/pages/auth/signup.html" className="btn btn-dark-cta">
+                <Link to="/signup" className="btn btn-dark-cta">
                   Start 14-Day Free Trial
                   <ChevronCircle />
                 </Link>
-                <Link to="/pages/product/demo.html" className="btn btn-secondary">
+                <Link to="/demo" className="btn btn-secondary">
                   Book 15-Min Walkthrough
                 </Link>
               </div>
@@ -250,11 +250,11 @@ export const AttendancePage: React.FC = () => {
                 Unify office biometric devices, remote GPS/Wi-Fi check-ins, project timesheets, and multi-level leave approvals in one real-time attendance engine.
               </p>
               <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-                <Link to="/pages/auth/signup.html" className="btn btn-dark-cta">
+                <Link to="/signup" className="btn btn-dark-cta">
                   Start 14-Day Free Trial
                   <ChevronCircle />
                 </Link>
-                <Link to="/pages/product/payroll.html" className="btn btn-secondary">
+                <Link to="/payroll" className="btn btn-secondary">
                   See Payroll Integration
                 </Link>
               </div>
@@ -482,7 +482,7 @@ export const CoreHrPage: React.FC = () => {
                 Start 14-Day Free Trial
                 <ChevronCircle />
               </Link>
-              <Link to="/pages/resources/compare.html" className="btn btn-secondary">
+              <Link to="/compare" className="btn btn-secondary">
                 Compare vs Keka &amp; greytHR
               </Link>
             </div>

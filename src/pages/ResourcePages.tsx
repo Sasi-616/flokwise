@@ -115,7 +115,7 @@ export const ComparePage: React.FC = () => {
               <h2 style={{ color: '#FFFFFF', fontSize: '1.6rem', marginBottom: '0.35rem' }}>Switch from Keka, greytHR, or Excel in 48 hours</h2>
               <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.95rem' }}>Zero migration fees. Full historical YTD payroll import included.</p>
             </div>
-            <Link to="/pages/auth/signup.html?plan=growth&billing=annual" className="btn btn-dark-cta">
+            <Link to="/signup?plan=growth&billing=annual" className="btn btn-dark-cta">
               Start 14-Day Free Trial
               <ChevronCircle />
             </Link>
