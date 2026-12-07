@@ -1,42 +1,10 @@
 import React, { useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { IndiaFlag } from '../components/IndiaFlag';
 import { ChevronCircle } from '../components/ChevronCircle';
 import { PricingRoiSection } from '../components/PricingRoiSection';
 import { useToast } from '../components/ToastContext';
-
-const PRODUCT_TABS = [
-  { to: '/pages/product/payroll.html', alt: '/payroll', label: 'Payroll & Statutory' },
-  { to: '/pages/product/attendance.html', alt: '/attendance', label: 'Attendance & Leave' },
-  { to: '/pages/product/core-hr.html', alt: '/core-hr', label: 'Core HR, ATS & Assets' },
-  { to: '/pages/product/pricing.html', alt: '/pricing', label: 'Pricing & ROI' },
-  { to: '/pages/product/demo.html', alt: '/demo', label: '48h Migration Demo' },
-];
-
-const ProductSubnav: React.FC = () => {
-  const { pathname } = useLocation();
-  return (
-    <div className="product-subnav-wrap">
-      <div className="container">
-        <nav className="product-subnav" aria-label="Product modules">
-          {PRODUCT_TABS.map((tab) => {
-            const active = pathname === tab.to || pathname === tab.alt;
-            return (
-              <Link
-                key={tab.to}
-                to={tab.to}
-                className={`product-subnav-link${active ? ' active' : ''}`}
-              >
-                {tab.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-    </div>
-  );
-};
 
 /* ==========================================================================
    1. PAYROLL & STATUTORY COMPLIANCE PAGE
@@ -71,8 +39,6 @@ export const PayrollPage: React.FC = () => {
 
   return (
     <Layout>
-      <ProductSubnav />
-
       <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '3rem' }}>
         <div className="container">
           <div className="product-hero-grid">
@@ -272,8 +238,6 @@ export const AttendancePage: React.FC = () => {
 
   return (
     <Layout>
-      <ProductSubnav />
-
       <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '3rem' }}>
         <div className="container">
           <div className="product-hero-grid">
@@ -503,8 +467,6 @@ export const CoreHrPage: React.FC = () => {
 
   return (
     <Layout>
-      <ProductSubnav />
-
       <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '2.25rem' }}>
         <div className="container">
           <div style={{ maxWidth: '860px' }}>
@@ -597,7 +559,6 @@ export const CoreHrPage: React.FC = () => {
    ========================================================================== */
 export const PricingPage: React.FC = () => (
   <Layout>
-    <ProductSubnav />
     <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: 0 }}>
       <div className="container">
         <div className="section-header" style={{ marginBlockEnd: 0 }}>
@@ -679,7 +640,6 @@ export const DemoPage: React.FC = () => {
 
   return (
     <Layout>
-      <ProductSubnav />
       <section className="section" style={{ paddingTop: '3.5rem' }}>
         <div className="container">
           <div className="product-hero-grid" style={{ alignItems: 'start' }}>
