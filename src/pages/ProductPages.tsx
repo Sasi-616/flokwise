@@ -370,6 +370,109 @@ export const AttendancePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Universal Biometric Hardware Compatibility Showcase */}
+      <section className="section">
+        <div className="container">
+          <div style={{ maxWidth: '46rem', marginBottom: '2rem' }}>
+            <div className="editorial-kicker">02 / Universal Hardware Support</div>
+            <h2 className="section-title">Compatible with Any Biometric Device in India</h2>
+            <p className="text-lead">
+              Already own wall-mounted fingerprint, face-recognition, or RFID terminals? Connect any brand via Cloud ADMS Push, LAN TCP/IP utility, REST API, or bulk CSV—zero proprietary hardware lock-in.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.75rem' }}>
+            {[
+              {
+                brand: 'eSSL Security',
+                proto: 'ADMS Cloud Push / LAN',
+                icon: (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 11a2 2 0 0 1 2 2c0 2.5-.5 4.5-1.5 6" />
+                    <path d="M8.5 13a3.5 3.5 0 0 1 7 0c0 3-1 5.5-2.5 7.5" />
+                    <path d="M5.5 12a6.5 6.5 0 0 1 13 0c0 3.5-1.2 6.5-3 8.5" />
+                  </svg>
+                ),
+              },
+              {
+                brand: 'Hikvision',
+                proto: 'ISAPI / Face & Card',
+                icon: (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 3v5M12 16v5M3 12h5M16 12h5" strokeLinecap="round" />
+                  </svg>
+                ),
+              },
+              {
+                brand: 'ZKTeco',
+                proto: 'Push SDK / ZKBioTime',
+                icon: (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="3" />
+                    <path d="M8 8h8l-8 8h8" />
+                  </svg>
+                ),
+              },
+              {
+                brand: 'Matrix COSEC',
+                proto: 'Door & Time API',
+                icon: (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                ),
+              },
+              {
+                brand: 'Realtime / Biomax',
+                proto: 'Cloud Push / USB / LAN',
+                icon: (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
+                  </svg>
+                ),
+              },
+              {
+                brand: 'Any Other Terminal',
+                proto: 'REST Webhook / CSV',
+                icon: (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                ),
+              },
+            ].map((hw) => (
+              <div key={hw.brand} className="card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                <div className="cell-icon cell-icon-indigo" style={{ marginBottom: 0 }}>
+                  {hw.icon}
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>{hw.brand}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{hw.proto}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="obsidian-console" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', letterSpacing: '0.07em' }}>ZERO HARDWARE LOCK-IN</div>
+              <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.2rem' }}>
+                Cloud ADMS Push &bull; Local LAN Sync &bull; REST Webhook &bull; USB/CSV Import
+              </div>
+            </div>
+            <Link to="/demo" className="console-pill-btn active" style={{ textDecoration: 'none', padding: '0.55rem 1.1rem' }}>
+              Test Your Device in 15 Mins &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 };
@@ -504,7 +607,7 @@ export const CoreHrPage: React.FC = () => {
               Everything from hiring and onboarding to KPIs, goal tracking, awards, asset allocation, internal messenger, and Full &amp; Final exit settlements—under one flat monthly price.
             </p>
             <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-              <Link to="/pages/auth/signup.html" className="btn btn-dark-cta">
+              <Link to="/signup" className="btn btn-dark-cta">
                 Start 14-Day Free Trial
                 <ChevronCircle />
               </Link>

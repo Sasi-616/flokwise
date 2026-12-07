@@ -91,12 +91,31 @@ const STACK_LOGOS = [
     ),
   },
   {
-    name: "eSSL · ZKTeco",
+    name: "eSSL",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
         <path d="M12 11a2 2 0 0 1 2 2c0 2.5-.5 4.5-1.5 6" />
         <path d="M8.5 13a3.5 3.5 0 0 1 7 0c0 3-1 5.5-2.5 7.5" />
         <path d="M5.5 12a6.5 6.5 0 0 1 13 0c0 3.5-1.2 6.5-3 8.5" />
+      </svg>
+    ),
+  },
+  {
+    name: "Hikvision",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 3v5M12 16v5M3 12h5M16 12h5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "ZKTeco",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="3" width="16" height="18" rx="3" />
+        <path d="M8 8h8l-8 8h8" />
       </svg>
     ),
   },
@@ -290,8 +309,8 @@ export function HomePage() {
                   <polyline points="12 7 12 12 15.5 14" />
                 </svg>
               </div>
-              <h3>Biometric, GPS, Timesheets &amp; Leave</h3>
-              <p>Sync eSSL/ZKTeco biometric machines, GPS/Wi-Fi punches, project timesheets, shifts, and leave approval chains straight to LOP.</p>
+              <h3>Compatible with Any Biometric Device</h3>
+              <p>Sync eSSL, Hikvision, ZKTeco, Matrix, Realtime, or any biometric terminal via Cloud ADMS Push, LAN, or API—plus GPS &amp; Leave.</p>
               <div className="cell-footer cell-footer-split">
                 <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--slate-800)" }}>
                   {clockedIn ? "Clocked In • 09:31 AM" : "Shift: 09:30 AM • Ready"}
