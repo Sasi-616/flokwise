@@ -1,15 +1,48 @@
 import React, { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { IndiaFlag } from '../components/IndiaFlag';
 import { ChevronCircle } from '../components/ChevronCircle';
 import { PricingRoiSection } from '../components/PricingRoiSection';
 import { useToast } from '../components/ToastContext';
 
+const PRODUCT_TABS = [
+  { to: '/pages/product/payroll.html', alt: '/payroll', label: 'Payroll & Statutory' },
+  { to: '/pages/product/attendance.html', alt: '/attendance', label: 'Attendance & Leave' },
+  { to: '/pages/product/core-hr.html', alt: '/core-hr', label: 'Core HR, ATS & Assets' },
+  { to: '/pages/product/pricing.html', alt: '/pricing', label: 'Pricing & ROI' },
+  { to: '/pages/product/demo.html', alt: '/demo', label: '48h Migration Demo' },
+];
+
+const ProductSubnav: React.FC = () => {
+  const { pathname } = useLocation();
+  return (
+    <div className="product-subnav-wrap">
+      <div className="container">
+        <nav className="product-subnav" aria-label="Product modules">
+          {PRODUCT_TABS.map((tab) => {
+            const active = pathname === tab.to || pathname === tab.alt;
+            return (
+              <Link
+                key={tab.to}
+                to={tab.to}
+                className={`product-subnav-link${active ? ' active' : ''}`}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
+  );
+};
+
 /* ==========================================================================
    1. PAYROLL & STATUTORY COMPLIANCE PAGE
    ========================================================================== */
 export const PayrollPage: React.FC = () => {
+  const { showToast } = useToast();
   const [regime, setRegime] = useState<'new' | 'old'>('new');
   const [includeOvertime, setIncludeOvertime] = useState(true);
 
@@ -25,27 +58,30 @@ export const PayrollPage: React.FC = () => {
     { label: 'Employee EPF (12% capped at ₹15k)', amount: 1800 },
     { label: 'State Professional Tax (Karnataka)', amount: 200 },
     { label: 'Salary Advance / Loan EMI (Saturation)', amount: 2500 },
-    { label: `Income Tax TDS (${regime === 'new' ? 'New Regime FY26' : 'Old Regime 80C'})`, amount: regime === 'new' ? 4850 : 6120 },
+    {
+      label: `Income Tax TDS (${regime === 'new' ? 'New Regime FY26' : 'Old Regime 80C'})`,
+      amount: regime === 'new' ? 4850 : 6120,
+    },
   ];
 
   const gross = earnings.reduce((s, i) => s + i.amount, 0);
   const totalDed = deductions.reduce((s, i) => s + i.amount, 0);
   const netPay = gross - totalDed;
-
   const fmt = (n: number) => '₹' + n.toLocaleString('en-IN');
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="section" style={{ paddingTop: '4.5rem', paddingBottom: '2.5rem' }}>
+      <ProductSubnav />
+
+      <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '3rem' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', alignItems: 'center' }}>
+          <div className="product-hero-grid">
             <div>
               <span className="pill-badge" style={{ marginBottom: '1rem' }}>
                 <IndiaFlag width={16} height={11} />
                 END-TO-END PAYROLL &amp; INDIAN STATUTORY ENGINE
               </span>
-              <h1 style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.5rem)', lineHeight: 1.08, marginBottom: '1rem' }}>
+              <h1 style={{ fontSize: 'clamp(2.2rem, 4.3vw, 3.45rem)', lineHeight: 1.07, marginBottom: '1rem' }}>
                 Set salary structures once. Run compliant payroll in one click.
               </h1>
               <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
@@ -62,29 +98,19 @@ export const PayrollPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Interactive Live Payslip Preview */}
-            <div style={{ background: '#010205', color: '#FFFFFF', borderRadius: '1.5rem', padding: '1.85rem', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div className="obsidian-console">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <div>
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', letterSpacing: '0.07em' }}>LIVE PAYSLIP ENGINE PREVIEW</div>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '0.15rem' }}>Monthly Salary Run &middot; NEFT Ready</div>
+                  <div style={{ fontSize: '1.08rem', fontWeight: 700, marginTop: '0.15rem' }}>Monthly Salary Run &middot; NEFT Ready</div>
                 </div>
-                <div style={{ display: 'flex', gap: '0.35rem', background: 'rgba(255,255,255,0.08)', padding: '0.25rem', borderRadius: '9999px' }}>
+                <div className="console-pill-switch">
                   {(['new', 'old'] as const).map((r) => (
                     <button
                       key={r}
                       type="button"
                       onClick={() => setRegime(r)}
-                      style={{
-                        padding: '0.3rem 0.75rem',
-                        borderRadius: '9999px',
-                        border: 'none',
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        background: regime === r ? '#0284C7' : 'transparent',
-                        color: regime === r ? '#FFFFFF' : 'rgba(255,255,255,0.68)',
-                      }}
+                      className={`console-pill-btn${regime === r ? ' active' : ''}`}
                     >
                       {r === 'new' ? 'New Regime' : 'Old Regime'}
                     </button>
@@ -108,7 +134,7 @@ export const PayrollPage: React.FC = () => {
                 ))}
               </div>
 
-              <div style={{ marginTop: '1.15rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ marginTop: '1.15rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: 'rgba(255,255,255,0.78)', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
@@ -123,58 +149,75 @@ export const PayrollPage: React.FC = () => {
                   <div style={{ fontSize: '1.45rem', fontWeight: 700, color: '#38BDF8' }}>{fmt(netPay)}</div>
                 </div>
               </div>
+
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
+                <button
+                  type="button"
+                  onClick={() => showToast('Sample HDFC NEFT batch & EPF ECR (#~#) preview generated.')}
+                  className="console-pill-btn active"
+                  style={{ flex: 1, padding: '0.55rem 0.75rem' }}
+                >
+                  Preview NEFT &amp; EPF ECR Export
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8 Granular Payroll Sub-Modules */}
+      {/* Architectural Hairline Grid: 8 Payroll Sub-Modules */}
       <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
-          <div style={{ maxWidth: '720px', marginBottom: '2.25rem' }}>
-            <span className="eyebrow">Granular Compensation Control</span>
+          <div style={{ maxWidth: '42rem', marginBottom: '2.25rem' }}>
+            <div className="editorial-kicker">01 / Granular Compensation</div>
             <h2 className="section-title">8 Payroll Modules Built for Real Indian Companies</h2>
             <p className="text-lead">
               Every earning head, recurring recovery, loan EMI, and variable payout lives inside one auditable ledger.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+          <div className="hairline-grid">
             {[
-              { tag: '01 / STRUCTURE', title: 'Set Salary & CTC Templates', desc: 'Define percentage or fixed rules for Basic, HRA, DA, Conveyance, and Special Allowances per grade or department.' },
-              { tag: '02 / PAYSLIP', title: '1-Click Bulk Payslip Generation', desc: 'Generate, preview, bulk-send via email/ESS, or retract and re-run monthly payslips in seconds.' },
-              { tag: '03 / ALLOWANCES', title: 'Allowances & Expense Claims', desc: 'Attach tax-exempt or taxable allowances (LTA, fuel, phone) and approved travel/bill reimbursements directly to payroll.' },
-              { tag: '04 / VARIABLE', title: 'Commissions & Bonuses', desc: 'Push sales incentives, festival bonuses, and quarterly variable pay directly into the active pay cycle.' },
-              { tag: '05 / LOANS', title: 'Employee Loans & Advances', desc: 'Issue salary advances or interest-free loans with automatic monthly EMI scheduling and balance tracking.' },
-              { tag: '06 / RECOVERY', title: 'Saturation Deductions', desc: 'Configure fixed-limit recurring deductions (uniform, asset penalty, advance recovery) that auto-stop once the target total is fulfilled.' },
-              { tag: '07 / ADJUSTMENTS', title: 'Other Payments & Arrears', desc: 'Process backdated increment arrears, relocation stipends, and off-cycle payouts cleanly with TDS recalculation.' },
-              { tag: '08 / OVERTIME', title: 'Attendance-Linked Overtime', desc: 'Automatically pull approved overtime hours and late-mark LOP deductions from biometric and GPS attendance.' },
+              { tag: 'STRUCTURE', tone: 'cell-icon-indigo', title: 'Set Salary & CTC Templates', desc: 'Define percentage or fixed rules for Basic, HRA, DA, Conveyance, and Special Allowances per grade or department.' },
+              { tag: 'PAYSLIP', tone: 'cell-icon-sky', title: '1-Click Bulk Payslip Engine', desc: 'Generate, preview, bulk-send via email/ESS, or retract and re-run monthly payslips in seconds.' },
+              { tag: 'CLAIMS', tone: 'cell-icon-emerald', title: 'Allowances & Expense Claims', desc: 'Attach tax-exempt or taxable allowances (LTA, fuel, phone) and approved travel/bill reimbursements directly to payroll.' },
+              { tag: 'VARIABLE', tone: 'cell-icon-indigo', title: 'Commissions & Bonuses', desc: 'Push sales incentives, festival bonuses, and quarterly variable pay directly into the active pay cycle.' },
+              { tag: 'LOANS', tone: 'cell-icon-sky', title: 'Employee Loans & Advances', desc: 'Issue salary advances or interest-free loans with automatic monthly EMI scheduling and balance tracking.' },
+              { tag: 'RECOVERY', tone: 'cell-icon-emerald', title: 'Saturation Deductions', desc: 'Configure fixed-limit recurring deductions (uniform, asset penalty, advance recovery) that auto-stop once the target total is fulfilled.' },
+              { tag: 'ARREARS', tone: 'cell-icon-indigo', title: 'Other Payments & Arrears', desc: 'Process backdated increment arrears, relocation stipends, and off-cycle payouts cleanly with TDS recalculation.' },
+              { tag: 'OVERTIME', tone: 'cell-icon-sky', title: 'Attendance-Linked Overtime', desc: 'Automatically pull approved overtime hours and late-mark LOP deductions from biometric and GPS attendance.' },
+              { tag: 'STATUTORY', tone: 'cell-icon-emerald', title: 'EPF, ESIC, PT & Form 16', desc: 'TRRN-ready #~# ECR files, ESIC contribution sheets, 28+ state PT slabs, Form 24Q, and Part A/B Form 16s.' },
             ].map((item) => (
-              <div key={item.tag} className="card" style={{ padding: '1.6rem' }}>
-                <span className="pill-badge" style={{ marginBottom: '0.85rem' }}>{item.tag}</span>
-                <h3 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>{item.title}</h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{item.desc}</p>
-              </div>
+              <article key={item.tag} className="hairline-cell">
+                <div className={`cell-icon ${item.tone}`} aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <polyline points="9 12 11 14 15 10" />
+                  </svg>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                <div className="cell-footer">
+                  <span className="cell-tag">{item.tag}</span>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Statutory & Banking Outputs */}
       <section className="section">
         <div className="container">
-          <div style={{ maxWidth: '720px', marginBottom: '2.25rem' }}>
-            <span className="eyebrow">Auto-Updated Govt. Rules</span>
-            <h2 className="section-title">Zero-Error Statutory Filings &amp; Bank Payouts</h2>
+          <div style={{ maxWidth: '42rem', marginBottom: '2rem' }}>
+            <div className="editorial-kicker">02 / Statutory &amp; Banking Outputs</div>
+            <h2 className="section-title">Zero-Error Filings &amp; Any-Bank NEFT Exports</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
             {[
               { code: 'EPF ECR', title: 'TRRN-Ready #~# Text Files', desc: 'Automatic 12% + 12% Provident Fund with ₹15,000 statutory wage-cap option and instant EPFO portal upload format.' },
               { code: 'ESIC', title: '0.75% + 3.25% ESIC Challans', desc: 'Auto-applies ESIC for gross wages ≤ ₹21,000/month and exports monthly contribution sheets.' },
               { code: '28+ STATES PT', title: 'State Professional Tax', desc: 'Handles Karnataka, Maharashtra (₹300 Feb rule), Tamil Nadu half-yearly slabs, Telangana, Gujarat, and West Bengal.' },
-              { code: 'TDS & FORM 16', title: 'Section 192 & Form 24Q', desc: 'Supports New & Old Tax Regimes, investment proof verification, quarterly Form 24Q, and Part A/B Form 16.' },
               { code: 'BANK NEFT', title: 'HDFC, ICICI, SBI & Axis Files', desc: 'Download checksum-validated NEFT/IMPS bulk salary transfer sheets for instant corporate net-banking upload.' },
-              { code: 'AUDIT REPORTS', title: 'Account Statement & Registers', desc: 'Export month-on-month variance reports, department cost-center ledgers, and CA-ready statutory summaries.' },
             ].map((item) => (
               <div key={item.code} className="card" style={{ padding: '1.65rem' }}>
                 <span className="pill-badge" style={{ marginBottom: '0.85rem' }}>{item.code}</span>
@@ -193,7 +236,9 @@ export const PayrollPage: React.FC = () => {
    2. ATTENDANCE, BIOMETRIC & LEAVE MANAGEMENT PAGE
    ========================================================================== */
 export const AttendancePage: React.FC = () => {
+  const { showToast } = useToast();
   const [mode, setMode] = useState<'biometric' | 'gps' | 'leave'>('biometric');
+  const [samplePunched, setSamplePunched] = useState(false);
 
   const modeDetails = {
     biometric: {
@@ -227,12 +272,14 @@ export const AttendancePage: React.FC = () => {
 
   return (
     <Layout>
-      <section className="section" style={{ paddingTop: '4.5rem', paddingBottom: '2.5rem' }}>
+      <ProductSubnav />
+
+      <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '3rem' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', alignItems: 'center' }}>
+          <div className="product-hero-grid">
             <div>
               <span className="pill-badge" style={{ marginBottom: '1rem' }}>TIME, BIOMETRIC, TIMESHEETS &amp; LEAVE</span>
-              <h1 style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.5rem)', lineHeight: 1.08, marginBottom: '1rem' }}>
+              <h1 style={{ fontSize: 'clamp(2.2rem, 4.3vw, 3.45rem)', lineHeight: 1.07, marginBottom: '1rem' }}>
                 Every punch, shift, timesheet, and leave synced straight to payroll.
               </h1>
               <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
@@ -249,33 +296,37 @@ export const AttendancePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Interactive Mode Switcher */}
-            <div style={{ background: '#010205', color: '#FFFFFF', borderRadius: '1.5rem', padding: '1.85rem' }}>
-              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '1.35rem' }}>
-                {([
-                  { id: 'biometric', label: 'Biometric Push' },
-                  { id: 'gps', label: 'GPS & Wi-Fi' },
-                  { id: 'leave', label: 'Leave Workflows' },
-                ] as const).map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setMode(tab.id)}
-                    style={{
-                      padding: '0.45rem 0.9rem',
-                      borderRadius: '9999px',
-                      border: 'none',
-                      fontSize: '0.8rem',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      background: mode === tab.id ? '#0284C7' : 'rgba(255,255,255,0.08)',
-                      color: mode === tab.id ? '#FFFFFF' : 'rgba(255,255,255,0.7)',
-                    }}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+            <div className="obsidian-console">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+                <div className="console-pill-switch">
+                  {([
+                    { id: 'biometric', label: 'Biometric Push' },
+                    { id: 'gps', label: 'GPS & Wi-Fi' },
+                    { id: 'leave', label: 'Leave Workflows' },
+                  ] as const).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setMode(tab.id)}
+                      className={`console-pill-btn${mode === tab.id ? ' active' : ''}`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSamplePunched((p) => !p);
+                    showToast(!samplePunched ? 'Test clock-in recorded (09:28 AM · On Time)' : 'Shift clocked out (06:34 PM · 9h 06m)');
+                  }}
+                  className="console-pill-btn"
+                  style={{ border: '1px solid rgba(56,189,248,0.45)', color: '#7DD3FC' }}
+                >
+                  {samplePunched ? 'Clock Out Test' : 'Simulate Clock-In'}
+                </button>
               </div>
+
               <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', letterSpacing: '0.06em' }}>{modeDetails.badge}</span>
               <h3 style={{ color: '#FFFFFF', fontSize: '1.35rem', margin: '0.4rem 0 1rem' }}>{modeDetails.title}</h3>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: 0, listStyle: 'none', margin: 0 }}>
@@ -286,6 +337,11 @@ export const AttendancePage: React.FC = () => {
                   </li>
                 ))}
               </ul>
+
+              <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.12)', display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)' }}>
+                <span>Live Shift Status: <strong style={{ color: '#FFFFFF' }}>{samplePunched ? 'Active • 09:28 AM' : 'Ready • 09:30 AM Shift'}</strong></span>
+                <span style={{ color: '#38BDF8', fontWeight: 700 }}>LOP Sync: Enabled</span>
+              </div>
             </div>
           </div>
         </div>
@@ -293,23 +349,33 @@ export const AttendancePage: React.FC = () => {
 
       <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)' }}>
         <div className="container">
-          <div style={{ maxWidth: '720px', marginBottom: '2.25rem' }}>
-            <span className="eyebrow">Complete Time &amp; Leave Suite</span>
+          <div style={{ maxWidth: '42rem', marginBottom: '2.25rem' }}>
+            <div className="editorial-kicker">01 / Complete Time &amp; Leave Suite</div>
             <h2 className="section-title">Everything HR Needs Before Salary Lock</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+
+          <div className="hairline-grid">
             {[
-              { title: 'Shift & Roster Scheduling', desc: 'Build fixed, rotational, or night shifts with configurable grace periods, late-arrival rules, and half-day cutoffs.' },
-              { title: 'Timesheet Management', desc: 'Track daily/weekly project hours, billable vs non-billable time, and manager sign-offs in one clean grid.' },
-              { title: 'Bulk Attendance & Regularization', desc: 'Let employees request missed-punch regularizations with manager approval, or bulk-mark attendance for field teams.' },
-              { title: 'Overtime & Comp-Off Rules', desc: 'Convert extra shift hours or weekend work into 1.5x/2x payroll overtime or compensatory leave credits.' },
-              { title: 'State-Wise Holiday Calendars', desc: 'Assign distinct public holiday calendars per office branch (Bengaluru, Mumbai, Delhi, Chennai) automatically.' },
-              { title: 'Monthly Attendance & Leave Reports', desc: 'Export audit-ready muster rolls, late-mark summaries, and leave liability reports in Excel or PDF.' },
+              { tag: 'SHIFTS', tone: 'cell-icon-indigo', title: 'Shift & Roster Scheduling', desc: 'Build fixed, rotational, or night shifts with configurable grace periods, late-arrival rules, and half-day cutoffs.' },
+              { tag: 'TIMESHEETS', tone: 'cell-icon-sky', title: 'Project Timesheets', desc: 'Track daily/weekly project hours, billable vs non-billable time, and manager sign-offs in one clean grid.' },
+              { tag: 'REGULARIZE', tone: 'cell-icon-emerald', title: 'Bulk Attendance & Regularization', desc: 'Let employees request missed-punch regularizations with manager approval, or bulk-mark attendance for field teams.' },
+              { tag: 'OVERTIME', tone: 'cell-icon-indigo', title: 'Overtime & Comp-Off Rules', desc: 'Convert extra shift hours or weekend work into 1.5x/2x payroll overtime or compensatory leave credits.' },
+              { tag: 'HOLIDAYS', tone: 'cell-icon-sky', title: 'State-Wise Holiday Calendars', desc: 'Assign distinct public holiday calendars per office branch (Bengaluru, Mumbai, Delhi, Chennai) automatically.' },
+              { tag: 'REPORTS', tone: 'cell-icon-emerald', title: 'Muster Rolls & Leave Ledgers', desc: 'Export audit-ready muster rolls, late-mark summaries, and leave liability reports in Excel or PDF.' },
             ].map((card) => (
-              <div key={card.title} className="card" style={{ padding: '1.65rem' }}>
-                <h3 style={{ fontSize: '1.15rem', marginBottom: '0.45rem' }}>{card.title}</h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{card.desc}</p>
-              </div>
+              <article key={card.title} className="hairline-cell">
+                <div className={`cell-icon ${card.tone}`} aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
+                  </svg>
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.desc}</p>
+                <div className="cell-footer">
+                  <span className="cell-tag">{card.tag}</span>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -323,70 +389,110 @@ export const AttendancePage: React.FC = () => {
    ========================================================================== */
 type HrSuiteTab = 'core' | 'recruitment' | 'performance' | 'admin' | 'assets';
 
-const HR_SUITES: Record<HrSuiteTab, { label: string; headline: string; sub: string; modules: { name: string; desc: string }[] }> = {
+const HR_SUITES: Record<
+  HrSuiteTab,
+  {
+    label: string;
+    headline: string;
+    sub: string;
+    previewTitle: string;
+    previewStats: { k: string; v: string }[];
+    modules: { tag: string; name: string; desc: string }[];
+  }
+> = {
   core: {
     label: 'Core HR & Org Setup',
     headline: 'Centralized Employee Directory, Org Hierarchy & Self-Service',
     sub: 'Replace scattered spreadsheets with structured employee records, role-based access, and an Employee Self-Service (ESS) portal.',
+    previewTitle: 'Multi-Branch Org & ESS Console',
+    previewStats: [
+      { k: 'Active Profiles', v: 'PAN · UAN · ESIC · IFSC' },
+      { k: 'Org Hierarchy', v: 'Branches · Depts · Roles' },
+      { k: 'Self-Service', v: 'Payslips · Form 16 · Leaves' },
+    ],
     modules: [
-      { name: 'Employee Master Profiles', desc: 'Store personal details, PAN, Aadhaar, UAN, ESIC, bank IFSC, emergency contacts, and employment history securely.' },
-      { name: 'Branch, Department & Designation Setup', desc: 'Model multi-branch org charts, reporting managers, departments, and job titles across India.' },
-      { name: 'Custom Roles & Approval Chains', desc: 'Granular RBAC permissions for Super Admin, HR Manager, Accountant, Branch Lead, and Employee.' },
-      { name: 'Employee Self-Service (ESS) Portal', desc: 'Employees download payslips, Form 16, apply for leave, view holiday calendars, and read company notices independently.' },
-      { name: 'Contract Management', desc: 'Track fixed-term, probation, and consultant contracts with renewal reminders and digital status.' },
-      { name: 'Multi-Company Workspace Support', desc: 'Manage multiple entities or client organizations from a unified admin console with isolated data.' },
+      { tag: 'DIRECTORY', name: 'Employee Master Profiles', desc: 'Store personal details, PAN, Aadhaar, UAN, ESIC, bank IFSC, emergency contacts, and employment history securely.' },
+      { tag: 'ORG CHART', name: 'Branch, Department & Designation', desc: 'Model multi-branch org charts, reporting managers, departments, and job titles across India.' },
+      { tag: 'RBAC', name: 'Custom Roles & Approval Chains', desc: 'Granular RBAC permissions for Super Admin, HR Manager, Accountant, Branch Lead, and Employee.' },
+      { tag: 'ESS PORTAL', name: 'Employee Self-Service (ESS)', desc: 'Employees download payslips, Form 16, apply for leave, view holiday calendars, and read company notices independently.' },
+      { tag: 'CONTRACTS', name: 'Contract Management', desc: 'Track fixed-term, probation, and consultant contracts with renewal reminders and digital status.' },
+      { tag: 'MULTI-ENTITY', name: 'Multi-Company Workspace Support', desc: 'Manage multiple entities or client organizations from a unified admin console with isolated data.' },
     ],
   },
   recruitment: {
     label: 'Recruitment & ATS',
     headline: 'Hire Faster from Job Posting to Seamless Onboarding',
     sub: 'Run your entire hiring pipeline without paying for a separate ATS subscription.',
+    previewTitle: 'Live ATS Candidate Pipeline',
+    previewStats: [
+      { k: 'Applied', v: '24 Candidates · Screening Qs' },
+      { k: 'Interviewing', v: '6 Technical + HR Rounds' },
+      { k: 'Offer Accepted', v: '1-Click Convert to Payroll' },
+    ],
     modules: [
-      { name: 'Branded Career Page & Job Listings', desc: 'Publish open roles with custom job descriptions, skill tags, and unique shareable application links.' },
-      { name: 'Kanban Candidate Pipeline', desc: 'Track applicants across Applied, Shortlisted, Technical Round, HR Round, and Offer stages.' },
-      { name: 'Custom Screening Questions', desc: 'Capture notice period, current/expected CTC, and role-specific answers right on the application form.' },
-      { name: 'Interview Scheduling & Feedback', desc: 'Assign interviewers, schedule slots, and collect structured scorecard ratings in one place.' },
-      { name: 'Employee Referral Tracking', desc: 'Let existing employees refer candidates directly and track referral bonus eligibility.' },
-      { name: '1-Click Hire to Onboarding', desc: 'Convert selected candidates straight into active employees with pre-filled salary and KYC checklists.' },
+      { tag: 'CAREER PAGE', name: 'Branded Career Page & Jobs', desc: 'Publish open roles with custom job descriptions, skill tags, and unique shareable application links.' },
+      { tag: 'PIPELINE', name: 'Kanban Candidate Pipeline', desc: 'Track applicants across Applied, Shortlisted, Technical Round, HR Round, and Offer stages.' },
+      { tag: 'SCREENING', name: 'Custom Screening Questions', desc: 'Capture notice period, current/expected CTC, and role-specific answers right on the application form.' },
+      { tag: 'INTERVIEWS', name: 'Interview Scheduling & Feedback', desc: 'Assign interviewers, schedule slots, and collect structured scorecard ratings in one place.' },
+      { tag: 'REFERRALS', name: 'Employee Referral Tracking', desc: 'Let existing employees refer candidates directly and track referral bonus eligibility.' },
+      { tag: 'ONBOARDING', name: '1-Click Hire to Onboarding', desc: 'Convert selected candidates straight into active employees with pre-filled salary and KYC checklists.' },
     ],
   },
   performance: {
     label: 'Performance & Training',
     headline: 'KPIs, Appraisals, OKR Goal Tracking & Training Programs',
     sub: 'Align individual output with company targets through structured reviews and upskilling.',
+    previewTitle: 'KPI, Appraisal & OKR Cycle',
+    previewStats: [
+      { k: 'OKR Goal Progress', v: '84% Q3 Target Achieved' },
+      { k: 'Appraisal Cycle', v: 'Self + Manager Rating' },
+      { k: 'Recognition', v: 'Awards & Increment Sync' },
+    ],
     modules: [
-      { name: 'Performance Indicators (KPIs)', desc: 'Define technical, behavioral, and role-specific competency benchmarks per designation.' },
-      { name: 'Periodic Appraisals', desc: 'Run quarterly or annual self + manager appraisal cycles with rating histories tied to increments.' },
-      { name: 'OKR & Goal Tracking', desc: 'Set measurable Objectives & Key Results with real-time progress bars and milestone dates.' },
-      { name: 'Training & Upskilling', desc: 'Schedule internal or external training cohorts, assign trainers, and track completion status.' },
-      { name: 'Awards & Recognition', desc: 'Celebrate top performers with Employee of the Month awards, certificates, and optional cash bonuses.' },
-      { name: 'Performance Analytics', desc: 'Spot high performers and coaching needs across departments before appraisal season.' },
+      { tag: 'KPIS', name: 'Performance Indicators (KPIs)', desc: 'Define technical, behavioral, and role-specific competency benchmarks per designation.' },
+      { tag: 'APPRAISALS', name: 'Periodic Appraisals', desc: 'Run quarterly or annual self + manager appraisal cycles with rating histories tied to increments.' },
+      { tag: 'OKRS', name: 'OKR & Goal Tracking', desc: 'Set measurable Objectives & Key Results with real-time progress bars and milestone dates.' },
+      { tag: 'TRAINING', name: 'Training & Upskilling', desc: 'Schedule internal or external training cohorts, assign trainers, and track completion status.' },
+      { tag: 'AWARDS', name: 'Awards & Recognition', desc: 'Celebrate top performers with Employee of the Month awards, certificates, and optional cash bonuses.' },
+      { tag: 'ANALYTICS', name: 'Performance Analytics', desc: 'Spot high performers and coaching needs across departments before appraisal season.' },
     ],
   },
   admin: {
     label: 'HR Admin & Offboarding',
     headline: 'Complete Lifecycle Actions from Promotion to Full & Final Exit',
     sub: 'Every formal HR event—transfers, warnings, resignations, and terminations—logged with audit-ready documentation.',
+    previewTitle: 'HR Lifecycle & F&F Offboarding',
+    previewStats: [
+      { k: 'Movements', v: 'Promotions · Branch Transfers' },
+      { k: 'Compliance', v: 'Warnings · Trips · Notices' },
+      { k: 'Exit & F&F', v: 'Notice Pay · Leave · Gratuity' },
+    ],
     modules: [
-      { name: 'Promotions & Transfers', desc: 'Record role upgrades, department moves, and inter-branch transfers with effective dates and letters.' },
-      { name: 'Official Trips & Travel Logs', desc: 'Approve business travel requests and link travel expenses cleanly to monthly payroll.' },
-      { name: 'Complaints & Formal Warnings', desc: 'Maintain confidential disciplinary records, show-cause notices, and resolution logs.' },
-      { name: 'Announcements & Notice Board', desc: 'Broadcast company-wide or branch-specific updates directly onto employee dashboards.' },
-      { name: 'Resignation & Notice Period Tracking', desc: 'Self-service resignation submission, notice period countdown, exit checklist, and F&F settlement.' },
-      { name: 'Formal Termination Records', desc: 'Log formal exits with compliance reasons, exit dates, and automatic payroll/ESS deactivation.' },
+      { tag: 'CAREER', name: 'Promotions & Transfers', desc: 'Record role upgrades, department moves, and inter-branch transfers with effective dates and letters.' },
+      { tag: 'TRAVEL', name: 'Official Trips & Travel Logs', desc: 'Approve business travel requests and link travel expenses cleanly to monthly payroll.' },
+      { tag: 'DISCIPLINE', name: 'Complaints & Formal Warnings', desc: 'Maintain confidential disciplinary records, show-cause notices, and resolution logs.' },
+      { tag: 'NOTICES', name: 'Announcements & Notice Board', desc: 'Broadcast company-wide or branch-specific updates directly onto employee dashboards.' },
+      { tag: 'RESIGNATION', name: 'Resignation & Notice Period', desc: 'Self-service resignation submission, notice period countdown, exit checklist, and F&F settlement.' },
+      { tag: 'TERMINATION', name: 'Formal Termination Records', desc: 'Log formal exits with compliance reasons, exit dates, and automatic payroll/ESS deactivation.' },
     ],
   },
   assets: {
     label: 'Assets, Docs & Comms',
     headline: 'IT Asset Tracking, Company Policies, Meetings & Tickets',
     sub: 'Keep laptops, policies, internal communication, and HR helpdesk tickets organized in one place.',
+    previewTitle: 'Assets, Policy & Helpdesk Hub',
+    previewStats: [
+      { k: 'Asset Ledger', v: 'Laptops · IDs · Return Lock' },
+      { k: 'Policies & Docs', v: 'POSH · NDAs · Expiry Alerts' },
+      { k: 'Collaboration', v: 'Messenger · Meetings · Tickets' },
+    ],
     modules: [
-      { name: 'Company Asset Management', desc: 'Assign laptops, ID cards, phones, and monitors to employees with serial numbers and return tracking on exit.' },
-      { name: 'Document Library & Expiry Alerts', desc: 'Store KYC, offer letters, NDAs, and certifications with expiry reminders.' },
-      { name: 'Company Policy Acknowledgments', desc: 'Publish POSH, IT security, and leave handbooks with employee read/accept tracking.' },
-      { name: 'Events & Meetings Calendar', desc: 'Schedule all-hands, 1:1s, and video/Zoom meetings with department invites.' },
-      { name: 'Internal Messenger', desc: 'Built-in team chat so HR and employees resolve queries without losing context.' },
-      { name: 'HR Helpdesk Support Tickets', desc: 'Track payroll queries, tax proof issues, and IT requests with priority status and resolution SLAs.' },
+      { tag: 'ASSETS', name: 'Company Asset Management', desc: 'Assign laptops, ID cards, phones, and monitors to employees with serial numbers and return tracking on exit.' },
+      { tag: 'DOCUMENTS', name: 'Document Library & Expiry', desc: 'Store KYC, offer letters, NDAs, and certifications with expiry reminders.' },
+      { tag: 'POLICIES', name: 'Company Policy Acknowledgments', desc: 'Publish POSH, IT security, and leave handbooks with employee read/accept tracking.' },
+      { tag: 'MEETINGS', name: 'Events & Meetings Calendar', desc: 'Schedule all-hands, 1:1s, and video/Zoom meetings with department invites.' },
+      { tag: 'CHAT', name: 'Internal Messenger', desc: 'Built-in team chat so HR and employees resolve queries without losing context.' },
+      { tag: 'HELPDESK', name: 'HR Helpdesk Support Tickets', desc: 'Track payroll queries, tax proof issues, and IT requests with priority status and resolution SLAs.' },
     ],
   },
 };
@@ -397,11 +503,13 @@ export const CoreHrPage: React.FC = () => {
 
   return (
     <Layout>
-      <section className="section" style={{ paddingTop: '4.5rem', paddingBottom: '2rem' }}>
+      <ProductSubnav />
+
+      <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '2.25rem' }}>
         <div className="container">
           <div style={{ maxWidth: '860px' }}>
             <span className="pill-badge" style={{ marginBottom: '1rem' }}>COMPLETE HRMS LIFECYCLE SUITE</span>
-            <h1 style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.5rem)', lineHeight: 1.08, marginBottom: '1rem' }}>
+            <h1 style={{ fontSize: 'clamp(2.2rem, 4.3vw, 3.45rem)', lineHeight: 1.07, marginBottom: '1rem' }}>
               Core HR, Recruitment (ATS), Appraisals, Assets &amp; HR Admin—all included.
             </h1>
             <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
@@ -420,7 +528,6 @@ export const CoreHrPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Interactive 5-Suite Explorer */}
       <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)' }}>
         <div className="container">
           <div className="compare-tabs" role="tablist" aria-label="HRMS Module Suites">
@@ -438,18 +545,46 @@ export const CoreHrPage: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ marginBottom: '2rem', maxWidth: '760px' }}>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', marginBottom: '0.5rem' }}>{current.headline}</h2>
-            <p className="text-lead">{current.sub}</p>
+          <div className="suite-preview-banner">
+            <div>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', letterSpacing: '0.07em', textTransform: 'uppercase' }}>
+                {current.label}
+              </span>
+              <h2 style={{ color: '#FFFFFF', fontSize: 'clamp(1.45rem, 2.5vw, 2rem)', margin: '0.45rem 0 0.6rem', lineHeight: 1.15 }}>
+                {current.headline}
+              </h2>
+              <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.92rem', lineHeight: 1.55 }}>{current.sub}</p>
+            </div>
+
+            <div className="kanban-mini-grid" aria-label={current.previewTitle}>
+              {current.previewStats.map((stat) => (
+                <div key={stat.k} className="kanban-mini-col">
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', marginBottom: '0.35rem' }}>{stat.k}</div>
+                  <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.4 }}>{stat.v}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '1.25rem' }}>
-            {current.modules.map((mod) => (
-              <div key={mod.name} className="card" style={{ padding: '1.65rem' }}>
-                <h3 style={{ fontSize: '1.12rem', marginBottom: '0.45rem', color: '#1E1B4B' }}>{mod.name}</h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{mod.desc}</p>
-              </div>
-            ))}
+          <div className="hairline-grid">
+            {current.modules.map((mod, idx) => {
+              const tone = idx % 3 === 0 ? 'cell-icon-indigo' : idx % 3 === 1 ? 'cell-icon-sky' : 'cell-icon-emerald';
+              return (
+                <article key={mod.name} className="hairline-cell">
+                  <div className={`cell-icon ${tone}`} aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <rect x="3" y="3" width="18" height="18" rx="4" />
+                      <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                  </div>
+                  <h3>{mod.name}</h3>
+                  <p>{mod.desc}</p>
+                  <div className="cell-footer">
+                    <span className="cell-tag">{mod.tag}</span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -458,33 +593,53 @@ export const CoreHrPage: React.FC = () => {
 };
 
 /* ==========================================================================
-   4. PRICING PAGE (ROI + Full Module Inclusion)
+   4. PRICING PAGE (ROI + Full Module Inclusion Matrix)
    ========================================================================== */
 export const PricingPage: React.FC = () => (
   <Layout>
-    <div style={{ paddingTop: '2rem' }}>
+    <ProductSubnav />
+    <div style={{ paddingTop: '1.5rem' }}>
       <PricingRoiSection />
     </div>
     <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)' }}>
       <div className="container">
-        <div style={{ maxWidth: '720px', marginBottom: '2rem' }}>
-          <span className="eyebrow">All-Inclusive Flat Brackets</span>
+        <div style={{ maxWidth: '42rem', marginBottom: '2rem' }}>
+          <div className="editorial-kicker">All-Inclusive Flat Brackets</div>
           <h2 className="section-title">No Hidden Per-Module Upsells</h2>
           <p className="text-lead">
-            Unlike legacy Indian HR tools that charge extra for biometric sync, recruitment, or performance reviews, every core module is built in.
+            Every core HRMS, payroll, biometric, and statutory module included—compare what is unlocked across each flat bracket.
           </p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-          {[
-            { title: 'Included in Starter (≤25 Staff)', desc: 'Full Payroll, EPF ECR, ESIC, State PT, TDS, Form 16, ESS Portal, Leave & Attendance, and NEFT Bank Exports.' },
-            { title: 'Included in Growth (≤100 Staff)', desc: 'Everything in Starter + Biometric ADMS Sync, Recruitment (ATS), Appraisals & OKRs, Assets, Loans & Saturation Deductions.' },
-            { title: 'Included in Scale (101–500 Staff)', desc: 'Everything in Growth + Multi-Branch/Entity Setup, Custom RBAC Workflows, Dedicated IST Account Manager, and 48h Migration.' },
-          ].map((tier) => (
-            <div key={tier.title} className="card" style={{ padding: '1.65rem' }}>
-              <h3 style={{ fontSize: '1.12rem', marginBottom: '0.45rem' }}>{tier.title}</h3>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{tier.desc}</p>
-            </div>
-          ))}
+
+        <div className="matrix-wrap">
+          <table className="matrix-table">
+            <thead>
+              <tr>
+                <th>Module / Capability</th>
+                <th className="col-flokwise">Starter (≤25)</th>
+                <th>Growth (≤100)</th>
+                <th>Scale (101–500)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Automated Payroll, EPF ECR, ESIC, PT & Form 16', 'Included', 'Included', 'Included'],
+                ['HDFC / ICICI / SBI / Axis Bank NEFT Batch Files', 'Included', 'Included', 'Included'],
+                ['Loans, Saturation Deductions & Expense Claims', 'Included', 'Included', 'Included'],
+                ['GPS / Wi-Fi Attendance, Leave & ESS Portal', 'Included', 'Included', 'Included'],
+                ['eSSL / ZKTeco / Hikvision Biometric ADMS Sync', 'Add-on', 'Included', 'Included'],
+                ['Recruitment (ATS), Appraisals, OKRs & Assets', 'Core HR', 'Included', 'Included'],
+                ['Multi-Entity Setup & 48h White-Glove Migration', 'Self-serve CSV', 'Included', 'Dedicated IST Lead'],
+              ].map(([feat, s, g, sc]) => (
+                <tr key={feat}>
+                  <td><strong>{feat}</strong></td>
+                  <td className="col-flokwise">{s}</td>
+                  <td><strong>{g}</strong></td>
+                  <td><strong>{sc}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -514,28 +669,35 @@ export const DemoPage: React.FC = () => {
 
   return (
     <Layout>
-      <section className="section" style={{ paddingTop: '4.5rem' }}>
+      <ProductSubnav />
+      <section className="section" style={{ paddingTop: '3.5rem' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', alignItems: 'start' }}>
+          <div className="product-hero-grid" style={{ alignItems: 'start' }}>
             <div>
               <span className="pill-badge" style={{ marginBottom: '1rem' }}>15-MINUTE LIVE WALKTHROUGH</span>
               <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', marginBottom: '0.85rem' }}>Book a Flokwise Demo</h1>
-              <p className="text-lead" style={{ marginBottom: '2rem' }}>
+              <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
                 See how we migrate your Excel, Keka, or greytHR payroll, biometric devices, and YTD tax history in 48 hours at ₹0 migration cost.
               </p>
 
-              <div className="card" style={{ padding: '1.65rem' }}>
-                <h3 style={{ fontSize: '1.1rem', marginBottom: '0.85rem' }}>What We Cover in 15 Minutes</h3>
-                <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', padding: 0, listStyle: 'none', margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                  <li>✓ Importing your current salary structure, loans &amp; YTD TDS</li>
-                  <li>✓ Connecting eSSL / ZKTeco biometric devices or GPS geofencing</li>
-                  <li>✓ Generating a live EPF ECR, ESIC &amp; HDFC/ICICI NEFT payout sheet</li>
-                  <li>✓ Setting up Recruitment, Appraisals, Assets &amp; ESS portal</li>
-                </ul>
+              <div className="timeline-strip">
+                {[
+                  { step: 'HOUR 0', title: 'Upload Excel / Keka Export', desc: 'Share employee master & YTD register.' },
+                  { step: 'HOUR 12', title: 'Salary & Tax Mapping', desc: 'EPF, ESIC, State PT & TDS verified.' },
+                  { step: 'HOUR 24', title: 'Biometric & ESS Setup', desc: 'Connect eSSL/ZKTeco & invite staff.' },
+                  { step: 'HOUR 48', title: 'Dry-Run Payroll Sign-Off', desc: 'Match old net pay to the last rupee.' },
+                ].map((t) => (
+                  <div key={t.step} className="card" style={{ padding: '1.15rem' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#0284C7', letterSpacing: '0.06em' }}>{t.step}</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem', margin: '0.25rem 0' }}>{t.title}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{t.desc}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="card" style={{ padding: '2rem' }}>
+              <h2 style={{ fontSize: '1.35rem', marginBottom: '1.25rem' }}>Schedule Your Walkthrough</h2>
               <div className="form-group">
                 <label className="form-label" htmlFor="demo-name">Full Name</label>
                 <input id="demo-name" type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Full Name" />
