@@ -205,10 +205,9 @@ export function Layout({ children }: { children: ReactNode }) {
               <ul className="footer-links">
                 <li><Link to="/pages/product/payroll.html">PF, ESI, PT &amp; TDS Payroll</Link></li>
                 <li><Link to="/pages/product/attendance.html">GPS &amp; Biometric Attendance</Link></li>
-                <li><Link to="/pages/product/core-hr.html">Core HR &amp; Self-Service</Link></li>
+                <li><Link to="/pages/product/core-hr.html">Core HR, ATS &amp; Appraisals</Link></li>
                 <li><Link to="/pages/resources/compare.html">Flokwise vs. Keka / greytHR</Link></li>
                 <li><Link to="/pages/product/pricing.html">Pricing &amp; ROI Calculator</Link></li>
-                <li><Link to="/pages/resources/ctc-calculator.html">Free CTC Salary Calculator</Link></li>
               </ul>
             </div>
 

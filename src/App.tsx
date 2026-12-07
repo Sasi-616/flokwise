@@ -7,7 +7,6 @@ import { LoginPage, SignupPage } from './pages/AuthPages';
 import {
   ComparePage,
   ContactPage,
-  CtcCalculatorPage,
   DocsPage,
   StatusPage,
 } from './pages/ResourcePages';
@@ -59,8 +58,6 @@ export const App: React.FC = () => {
           {/* Resources */}
           <Route path="/pages/resources/compare.html" element={<ComparePage />} />
           <Route path="/compare" element={<ComparePage />} />
-          <Route path="/pages/resources/ctc-calculator.html" element={<CtcCalculatorPage />} />
-          <Route path="/ctc-calculator" element={<CtcCalculatorPage />} />
           <Route path="/pages/resources/docs.html" element={<DocsPage />} />
           <Route path="/docs" element={<DocsPage />} />
           <Route path="/pages/resources/status.html" element={<StatusPage />} />

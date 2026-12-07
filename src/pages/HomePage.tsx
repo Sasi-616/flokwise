@@ -254,11 +254,11 @@ export function HomePage() {
       {/* 3. Architectural Hairline Grid */}
       <section className="section" id="features" tabIndex={-1}>
         <div className="container">
-          <div style={{ maxWidth: "40rem", marginBlockEnd: "2.5rem" }}>
-            <div className="editorial-kicker">02 / Core Platform</div>
-            <h2 className="section-title">Built for how Indian finance and HR teams actually close payroll</h2>
+          <div style={{ maxWidth: "44rem", marginBlockEnd: "2.5rem" }}>
+            <div className="editorial-kicker">02 / Complete HRMS &amp; Payroll Suite</div>
+            <h2 className="section-title">Everything from hiring to payslips, built for Indian teams</h2>
             <p className="section-subtitle">
-              Six connected modules without per-seat bloat or manual spreadsheet reconciliation.
+              Full-lifecycle HR, Recruitment (ATS), Appraisals, Biometric Attendance, Asset Tracking, and 100% compliant Indian Payroll—with zero per-module upsells.
             </p>
           </div>
 
@@ -270,12 +270,16 @@ export function HomePage() {
                   <polyline points="9 12 11 14 15 10" />
                 </svg>
               </div>
-              <h3>Automated EPF, ESIC, PT &amp; TDS</h3>
-              <p>Generate ECR text files, ESIC sheets, state-wise PT, and Form 16s—continuously updated for Indian Government budgets and circulars.</p>
-              <div className="cell-footer">
-                <span className="cell-tag">EPFO ECR</span>
-                <span className="cell-tag">ESIC</span>
-                <span className="cell-tag">Form 16</span>
+              <h3>Full Payroll, Loans &amp; Saturation Deductions</h3>
+              <p>Set CTC structures, Allowances, Commissions, Loans, Saturation Deductions, Overtime, EPF ECR, ESIC, State PT, and Form 16s.</p>
+              <div className="cell-footer cell-footer-split">
+                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                  <span className="cell-tag">EPF / ESIC / PT</span>
+                  <span className="cell-tag">NEFT</span>
+                </div>
+                <Link to="/pages/product/payroll.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                  Details &rarr;
+                </Link>
               </div>
             </article>
 
@@ -286,8 +290,8 @@ export function HomePage() {
                   <polyline points="12 7 12 12 15.5 14" />
                 </svg>
               </div>
-              <h3>Universal Biometric &amp; GPS Sync</h3>
-              <p>Connect any biometric device or field-team GPS check-in. Late marks, overtime, and LOP sync straight into payroll.</p>
+              <h3>Biometric, GPS, Timesheets &amp; Leave</h3>
+              <p>Sync eSSL/ZKTeco biometric machines, GPS/Wi-Fi punches, project timesheets, shifts, and leave approval chains straight to LOP.</p>
               <div className="cell-footer cell-footer-split">
                 <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--slate-800)" }}>
                   {clockedIn ? "Clocked In • 09:31 AM" : "Shift: 09:30 AM • Ready"}
@@ -305,49 +309,61 @@ export function HomePage() {
             <article className="hairline-cell">
               <div className="cell-icon cell-icon-sky" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 21h18" /><path d="M3 10h18" /><path d="M5 6l7-3 7 3" />
-                  <path d="M4 10v11" /><path d="M20 10v11" /><path d="M8 14v3" /><path d="M12 14v3" /><path d="M16 14v3" />
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="8.5" cy="7" r="4" />
+                  <polyline points="17 11 19 13 23 9" />
                 </svg>
               </div>
-              <h3>Any-Bank NEFT / RTGS Payouts</h3>
-              <p>Export bulk salary files formatted for HDFC, ICICI, SBI, Axis, and Kotak without forced current account migration.</p>
-              <div className="cell-footer">
-                <span className="cell-tag">HDFC</span>
-                <span className="cell-tag">ICICI</span>
-                <span className="cell-tag">SBI</span>
-                <span className="cell-tag">Axis</span>
+              <h3>Recruitment (ATS) &amp; Career Page</h3>
+              <p>Publish jobs, capture custom screening answers, schedule interviews, track employee referrals, and convert hires into onboarding in one click.</p>
+              <div className="cell-footer cell-footer-split">
+                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                  <span className="cell-tag">ATS Pipeline</span>
+                  <span className="cell-tag">Referrals</span>
+                </div>
+                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                  Explore &rarr;
+                </Link>
               </div>
             </article>
 
             <article className="hairline-cell">
               <div className="cell-icon cell-icon-indigo" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="5" y="2" width="14" height="20" rx="2" />
-                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                 </svg>
               </div>
-              <h3>Employee Self-Service Portal</h3>
-              <p>Staff download monthly payslips, Form 16, submit IT declarations, and apply for leaves without emailing HR.</p>
-              <div className="cell-footer">
-                <span className="cell-tag">Web &amp; Mobile</span>
-                <span className="cell-tag">1-Click Payslips</span>
+              <h3>KPIs, Appraisals, OKRs &amp; Training</h3>
+              <p>Run periodic performance appraisals, track team OKR goals, manage training cohorts, and recognize top performers with awards.</p>
+              <div className="cell-footer cell-footer-split">
+                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                  <span className="cell-tag">Goal Tracking</span>
+                  <span className="cell-tag">Awards</span>
+                </div>
+                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                  Explore &rarr;
+                </Link>
               </div>
             </article>
 
             <article className="hairline-cell">
               <div className="cell-icon cell-icon-emerald" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
                 </svg>
               </div>
-              <h3>Full-Time + Contractor TDS</h3>
-              <p>Pay salaried employees alongside interns and consultants with automated Section 194J/194C TDS tracking.</p>
-              <div className="cell-footer">
-                <span className="cell-tag">Sec 192</span>
-                <span className="cell-tag">Sec 194J / 194C</span>
+              <h3>Assets, Policies, Messenger &amp; Tickets</h3>
+              <p>Track company laptops &amp; contracts, publish policy acknowledgments, schedule Zoom meetings, and resolve HR helpdesk tickets.</p>
+              <div className="cell-footer cell-footer-split">
+                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                  <span className="cell-tag">Assets</span>
+                  <span className="cell-tag">ESS Portal</span>
+                </div>
+                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                  Explore &rarr;
+                </Link>
               </div>
             </article>
 
@@ -358,11 +374,16 @@ export function HomePage() {
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
               </div>
-              <h3>1-Click Exit &amp; F&amp;F Settlements</h3>
-              <p>Compute notice period recovery, leave encashment, gratuity, and IT asset clearance checklists in under a minute.</p>
-              <div className="cell-footer">
-                <span className="cell-tag">Gratuity</span>
-                <span className="cell-tag">Leave Encashment</span>
+              <h3>HR Admin, Transfers &amp; F&amp;F Exit</h3>
+              <p>Manage promotions, branch transfers, travel trips, warnings, resignations, terminations, and automated Full &amp; Final settlements.</p>
+              <div className="cell-footer cell-footer-split">
+                <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                  <span className="cell-tag">Gratuity</span>
+                  <span className="cell-tag">F&amp;F Exit</span>
+                </div>
+                <Link to="/pages/product/attendance.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                  Attendance &rarr;
+                </Link>
               </div>
             </article>
           </div>
@@ -385,8 +406,8 @@ export function HomePage() {
                 <span>Explore Payroll Engine</span>
                 <ChevronCircle />
               </Link>
-              <Link to="/pages/resources/ctc-calculator.html" className="btn btn-secondary btn-lg btn-pill-cta">
-                <span>Try CTC Calculator</span>
+              <Link to="/pages/product/core-hr.html" className="btn btn-secondary btn-lg btn-pill-cta">
+                <span>Explore Core HR &amp; ATS</span>
                 <ChevronCircle />
               </Link>
             </div>
@@ -643,11 +664,11 @@ export function HomePage() {
           <div className="mac-resource-grid">
             <article className="mac-resource-card">
               <div>
-                <div className="mac-resource-top"><span className="mac-dot" style={{ background: "#3BA0E6" }} /><span>3 min tool</span></div>
-                <h3 style={{ fontSize: "1.35rem", marginBlock: "1rem 0.65rem" }}>Indian CTC to In-Hand Salary Calculator</h3>
-                <p style={{ fontSize: "0.9rem", color: "var(--slate-500)" }}>Estimate monthly take-home pay, EPF ceiling, state PT, and New Regime TDS before sending an offer letter.</p>
+                <div className="mac-resource-top"><span className="mac-dot" style={{ background: "#3BA0E6" }} /><span>Full HRMS Suite</span></div>
+                <h3 style={{ fontSize: "1.35rem", marginBlock: "1rem 0.65rem" }}>Recruitment, Appraisals, Assets &amp; Exit</h3>
+                <p style={{ fontSize: "0.9rem", color: "var(--slate-500)" }}>Manage job pipelines, KPIs, goal tracking, company assets, contracts, and F&amp;F settlements in one workspace.</p>
               </div>
-              <Link to="/pages/resources/ctc-calculator.html" className="mac-resource-arrow" aria-label="Open CTC Calculator">
+              <Link to="/pages/product/core-hr.html" className="mac-resource-arrow" aria-label="Explore Core HR &amp; ATS">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
               </Link>
             </article>
