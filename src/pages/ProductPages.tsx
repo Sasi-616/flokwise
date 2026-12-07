@@ -598,7 +598,18 @@ export const CoreHrPage: React.FC = () => {
 export const PricingPage: React.FC = () => (
   <Layout>
     <ProductSubnav />
-    <PricingRoiSection />
+    <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: 0 }}>
+      <div className="container">
+        <div className="section-header" style={{ marginBlockEnd: 0 }}>
+          <span className="eyebrow">Transparent Flat Pricing</span>
+          <h1 className="section-title">No Per-Seat Penalties as You Grow</h1>
+          <p className="section-subtitle">
+            All plans include 14-day free access, Indian statutory updates, and zero hidden setup fees.
+          </p>
+        </div>
+      </div>
+    </section>
+    <PricingRoiSection showHeader={false} />
     <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)' }}>
       <div className="container">
         <div style={{ maxWidth: '42rem', marginBottom: '2rem' }}>
@@ -609,6 +620,7 @@ export const PricingPage: React.FC = () => (
           </p>
         </div>
 
+        <div className="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
         <div className="matrix-wrap">
           <table className="matrix-table">
             <thead>
@@ -698,15 +710,15 @@ export const DemoPage: React.FC = () => {
               <h2 style={{ fontSize: '1.35rem', marginBottom: '1.25rem' }}>Schedule Your Walkthrough</h2>
               <div className="form-group">
                 <label className="form-label" htmlFor="demo-name">Full Name</label>
-                <input id="demo-name" type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Full Name" />
+                <input id="demo-name" type="text" required className="form-control" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Full Name" />
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="demo-email">Work Email</label>
-                <input id="demo-email" type="email" className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="hr@company.in" />
+                <input id="demo-email" type="email" required className="form-control" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="hr@company.in" />
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="demo-company">Company Name</label>
-                <input id="demo-company" type="text" className="form-control" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="ScaleLabs India Pvt Ltd" />
+                <input id="demo-company" type="text" required className="form-control" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="ScaleLabs India Pvt Ltd" />
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="demo-size">Team Size</label>

@@ -72,9 +72,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href="https://app.flokwise.in" className="btn btn-ghost hidden sm:inline-flex">
+            <Link to="/pages/auth/login.html" className="btn btn-ghost hidden sm:inline-flex">
               Login
-            </a>
+            </Link>
             <Link to="/pages/auth/signup.html" className="mac-outline-pill hidden sm:inline-flex">
               Get started
             </Link>
@@ -85,6 +85,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 className="mac-bell-btn"
                 aria-label="Latest Indian Govt. Compliance Updates"
                 aria-expanded={notifOpen}
+                aria-controls="compliance-popover"
                 onClick={() => setNotifOpen((v) => !v)}
               >
                 <svg
@@ -105,6 +106,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
               {notifOpen && (
                 <div
+                  id="compliance-popover"
                   role="dialog"
                   aria-label="FY 2026-27 Compliance Updates"
                   className="absolute right-0 mt-2 w-80 rounded-xl bg-[#0F172A] text-white p-4 shadow-xl border border-white/10 z-50 text-sm"
@@ -123,6 +125,7 @@ export function Layout({ children }: { children: ReactNode }) {
               type="button"
               className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#010205] text-[#010205]"
               aria-label="Toggle Menu"
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -156,13 +159,13 @@ export function Layout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <div className="pt-3 flex gap-2">
-              <a
-                href="https://app.flokwise.in"
+              <Link
+                to="/pages/auth/login.html"
                 onClick={() => setMobileOpen(false)}
                 className="btn btn-secondary flex-1 justify-center"
               >
                 Login
-              </a>
+              </Link>
               <Link
                 to="/pages/auth/signup.html"
                 onClick={() => setMobileOpen(false)}
@@ -216,7 +219,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <ul className="footer-links">
                 <li><Link to="/pages/product/demo.html">Book Demo &amp; 48h Migration</Link></li>
                 <li><Link to="/pages/resources/docs.html">Help Center &amp; Docs</Link></li>
-                <li><Link to="/pages/resources/status.html">System Status (99.9%)</Link></li>
+                <li><Link to="/pages/resources/status.html">System Status</Link></li>
                 <li><Link to="/pages/resources/contact.html">Contact &amp; Support</Link></li>
                 <li><Link to="/pages/auth/signup.html">Start 14-Day Free Trial</Link></li>
               </ul>

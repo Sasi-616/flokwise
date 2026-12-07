@@ -17,7 +17,7 @@ interface CompareRow {
 }
 
 const COMPARE_ROWS: CompareRow[] = [
-  { category: 'pricing', feature: 'Pricing Architecture (50 Staff)', flokwise: '₹1,299/mo flat (Save ~₹86k/yr)', keka: '₹6,999+ base + ₹100/seat', greythr: '₹3,495/mo + ₹60/seat', zoho: '₹3,750+/mo + per-seat' },
+  { category: 'pricing', feature: 'Pricing Architecture (50 Staff)', flokwise: '₹2,399/mo annual (Growth ≤100)', keka: '₹6,999+ base + ₹100/seat', greythr: '₹3,495/mo + ₹60/seat', zoho: '₹3,750+/mo + per-seat' },
   { category: 'pricing', feature: 'Extra Seat Fee (Up to Tier Cap)', flokwise: '₹0 (Flat Bracket)', keka: '₹100–₹150 / user / mo', greythr: '₹60–₹90 / user / mo', zoho: '₹75 / user / mo' },
   { category: 'pricing', feature: 'Data Migration Fee (Excel / Legacy)', flokwise: '₹0 (48-Hr White-Glove)', keka: '₹25,000+ Onboarding Fee', greythr: 'Paid Implementation', zoho: 'Self-serve CSV only' },
   { category: 'pricing', feature: '14-Day Free Trial (No Card)', flokwise: 'Full Sandbox + Support', keka: 'Demo-gated', greythr: 'Limited 7-day trial', zoho: 'Free tier ≤10 staff' },
@@ -32,7 +32,7 @@ const COMPARE_ROWS: CompareRow[] = [
   { category: 'attendance', feature: 'Custom Shift & Overtime Rules', flokwise: 'Included', keka: 'Included', greythr: 'Included', zoho: 'Requires Zoho People' },
   { category: 'attendance', feature: 'Employee Self-Service (ESS) Portal', flokwise: 'Included (Payslips + Tax Proofs)', keka: 'Included', greythr: 'Included', zoho: 'Included' },
   { category: 'security', feature: 'Primary Data Residency', flokwise: 'Bengaluru (BLR1), India', keka: 'India / Multi-region', greythr: 'India', zoho: 'India (Chennai/Mumbai)' },
-  { category: 'security', feature: 'SOC 2 Type II & ISO 27001', flokwise: 'Verified & Audited', keka: 'Verified', greythr: 'Verified', zoho: 'Verified' },
+  { category: 'security', feature: 'SOC 2 Type II & ISO 27001 Controls', flokwise: 'Aligned Architecture (BLR1)', keka: 'Verified', greythr: 'Verified', zoho: 'Verified' },
   { category: 'security', feature: 'DPDP Act 2023 Consent & Audit Trail', flokwise: 'Built-in Immutable Logs', keka: 'Enterprise Tier', greythr: 'Enterprise Tier', zoho: 'Standard Logs' },
   { category: 'security', feature: 'Human Support SLA (India IST)', flokwise: '< 15 Min Priority IST', keka: 'Ticket Queue (24–48 hrs)', greythr: 'Email/Ticket SLA', zoho: 'Email SLA' },
 ];
@@ -84,6 +84,7 @@ export const ComparePage: React.FC = () => {
             ))}
           </div>
 
+          <div className="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
           <div className="matrix-wrap">
             <table className="matrix-table">
               <thead>
@@ -162,25 +163,25 @@ export const StatusPage: React.FC = () => (
   <Layout>
     <section className="section" style={{ paddingTop: '4.5rem' }}>
       <div className="container" style={{ maxWidth: '860px' }}>
-        <span className="pill-badge" style={{ marginBottom: '1rem' }}>BLR1 CLOUD STATUS</span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', marginBottom: '1rem' }}>All Systems Operational</h1>
+        <span className="pill-badge" style={{ marginBottom: '1rem' }}>BLR1 INFRASTRUCTURE STATUS</span>
+        <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', marginBottom: '1rem' }}>Service &amp; Rollout Status</h1>
         <p className="text-lead" style={{ marginBottom: '2.5rem' }}>
-          99.98% uptime over the last 90 days across our Bengaluru (BLR1) primary cluster.
+          Real-time component transparency for our Bengaluru (BLR1) edge site and tenant workspace provisioning.
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {[
-            { name: 'Payroll Calculation & Payslip Engine', uptime: '100.00%' },
-            { name: 'EPF / ESIC / TDS Compliance Rule Engine', uptime: '99.99%' },
-            { name: 'Biometric ADMS Cloud Push Ingestion', uptime: '99.98%' },
-            { name: 'Employee Self-Service (ESS) Web & Mobile', uptime: '99.99%' },
-            { name: 'Cashfree Subscription & GST Invoicing', uptime: '100.00%' },
+            { name: 'Marketing Website, Docs & Pricing Engine', state: 'Operational', color: '#047857' },
+            { name: 'Trial Workspace & 48h Migration Intake', state: 'Operational', color: '#047857' },
+            { name: 'Customer App Portal (app.flokwise.in)', state: 'Provisioning (Onboarding)', color: '#0369A1' },
+            { name: 'Payroll & Biometric ADMS Sandbox', state: 'Pre-Launch Sandbox', color: '#0369A1' },
+            { name: 'Billing & GST Invoicing Gateway', state: 'Sandbox Ready', color: '#0369A1' },
           ].map((svc) => (
-            <div key={svc.name} className="card" style={{ padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+            <div key={svc.name} className="card" style={{ padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 700 }}>{svc.name}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontWeight: 700, color: '#0284C7' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981' }} />
-                Operational ({svc.uptime})
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontWeight: 700, color: svc.color }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: svc.color }} />
+                {svc.state}
               </span>
             </div>
           ))}

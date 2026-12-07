@@ -482,3 +482,109 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Accessibility, WCAG AA Contrast, Mobile Scroll Hint & DPDP Consent Banner
+   ========================================================================== */
+:root {
+  --accent-primary: #0284C7;
+  --accent-primary-hover: #0369A1;
+  --accent-primary-light: #7DD3FC;
+  --accent-emerald-aa: #047857;
+}
+
+/* WCAG AA >= 4.5:1 contrast for white text on emerald pills & step badges */
+.popular-badge,
+.step-number,
+.step-badge {
+  background-color: #047857 !important;
+  color: #FFFFFF !important;
+}
+
+/* Keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 2px;
+}
+
+/* Mobile horizontal scroll affordance for tables */
+.mobile-scroll-hint {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0369A1;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 48rem) {
+  .mobile-scroll-hint {
+    display: block;
+  }
+}
+
+/* DPDP Act 2023 Consent Banner */
+.dpdp-consent-banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.dpdp-consent-inner {
+  pointer-events: auto;
+  max-width: 72rem;
+  margin: 0 auto;
+  background: #010205;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 18px 40px -12px rgba(1, 2, 5, 0.45);
+}
+
+.dpdp-consent-text {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dpdp-consent-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.dpdp-btn-secondary {
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dpdp-btn-primary {
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: #0284C7;
+  border: 1px solid #0284C7;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}

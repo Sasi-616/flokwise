@@ -190,7 +190,7 @@ export function HomePage() {
             <div className="hero-trust-strip" aria-label="Security and compliance highlights">
               <span className="hero-trust-item">Hosted in Bengaluru (BLR1)</span>
               <span>&bull;</span>
-              <span className="hero-trust-item">SOC 2 Type II &amp; ISO 27001 Cloud</span>
+              <span className="hero-trust-item">ISO 27001 &amp; SOC 2 Aligned</span>
               <span>&bull;</span>
               <span className="hero-trust-item">AES-256 Encrypted</span>
             </div>
@@ -277,7 +277,7 @@ export function HomePage() {
                   <span className="cell-tag">EPF / ESIC / PT</span>
                   <span className="cell-tag">NEFT</span>
                 </div>
-                <Link to="/pages/product/payroll.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                <Link to="/pages/product/payroll.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Details &rarr;
                 </Link>
               </div>
@@ -321,7 +321,7 @@ export function HomePage() {
                   <span className="cell-tag">ATS Pipeline</span>
                   <span className="cell-tag">Referrals</span>
                 </div>
-                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Explore &rarr;
                 </Link>
               </div>
@@ -340,7 +340,7 @@ export function HomePage() {
                   <span className="cell-tag">Goal Tracking</span>
                   <span className="cell-tag">Awards</span>
                 </div>
-                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Explore &rarr;
                 </Link>
               </div>
@@ -361,7 +361,7 @@ export function HomePage() {
                   <span className="cell-tag">Assets</span>
                   <span className="cell-tag">ESS Portal</span>
                 </div>
-                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                <Link to="/pages/product/core-hr.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Explore &rarr;
                 </Link>
               </div>
@@ -381,7 +381,7 @@ export function HomePage() {
                   <span className="cell-tag">Gratuity</span>
                   <span className="cell-tag">F&amp;F Exit</span>
                 </div>
-                <Link to="/pages/product/attendance.html" style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0284C7" }}>
+                <Link to="/pages/product/attendance.html" style={{ fontSize: "0.82rem", fontWeight: 700, color: "#0369A1" }}>
                   Attendance &rarr;
                 </Link>
               </div>
@@ -553,7 +553,7 @@ export function HomePage() {
                 <tr className="compare-cat-row"><th colSpan={4} scope="colgroup">Pricing &amp; Total Cost of Ownership</th></tr>
                 <tr><th scope="row">Pricing Model</th><td className="col-flokwise"><span className="cell-good"><CheckSvg /> Transparent Flat Tiers (₹1,299–₹5,999/mo)</span></td><td>Base Fee + Per-Employee Seat Charges</td><td>Hidden CA / Rework Costs</td></tr>
                 <tr><th scope="row">50-Employee Annual Cost</th><td className="col-flokwise"><span className="cell-good"><CheckSvg /> ₹28,788/yr (Annual Growth)</span></td><td>₹78,000 – ₹1,20,000/yr</td><td>Unpredictable Penalties</td></tr>
-                <tr><th scope="row">150-Employee Annual Cost</th><td className="col-flokwise"><span className="cell-good"><CheckSvg /> ₹57,588/yr (Unlimited Scale)</span></td><td>₹1,80,000 – ₹2,60,000+/yr</td><td>High Error Risk</td></tr>
+                <tr><th scope="row">150-Employee Annual Cost</th><td className="col-flokwise"><span className="cell-good"><CheckSvg /> ₹57,588/yr (Annual Scale 101–500)</span></td><td>₹1,80,000 – ₹2,60,000+/yr</td><td>High Error Risk</td></tr>
 
                 <tr className="compare-cat-row"><th colSpan={4} scope="colgroup">Indian Statutory Compliance &amp; Govt. Updates</th></tr>
                 <tr><th scope="row">EPF ECR, ESIC &amp; LWF Challans</th><td className="col-flokwise"><span className="cell-good"><CheckSvg /> 1-Click Auto-Generated Files</span></td><td>Included on Higher Plans</td><td>Manual Portal Entry</td></tr>

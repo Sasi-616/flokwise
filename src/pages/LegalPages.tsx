@@ -18,8 +18,8 @@ export const SecurityPage: React.FC = () => (
         </p>
         <div className="faq-list">
           <details className="faq-item" open>
-            <summary>SOC 2 Type II &amp; ISO 27001 Controls</summary>
-            <p>Flokwise enforces strict role-based access control (RBAC), TLS 1.3 in transit, AES-256 encryption at rest, and immutable audit logs on all salary revisions and bank file exports.</p>
+            <summary>ISO 27001 &amp; SOC 2 Aligned Security Controls</summary>
+            <p>Flokwise is architected around role-based access control (RBAC), TLS 1.3 in transit, AES-256 encryption at rest, and immutable audit logs on all salary revisions and bank file exports.</p>
           </details>
           <details className="faq-item">
             <summary>DPDP Act 2023 Readiness</summary>
