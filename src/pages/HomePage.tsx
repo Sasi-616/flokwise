@@ -121,12 +121,69 @@ const STACK_LOGOS = [
   },
 ];
 
+type RoleKey = "cfo" | "hr" | "it" | "employee";
+
+const ROLE_SOLUTIONS: Record<
+  RoleKey,
+  { label: string; headline: string; summary: string; metrics: { label: string; value: string }[]; ctaTo: string; ctaLabel: string }
+> = {
+  cfo: {
+    label: "Founders & CFOs",
+    headline: "Predictable flat-bracket costs with zero per-seat growth penalties.",
+    summary: "Lock in ₹1,299–₹5,999/mo across your entire headcount bracket, export CA-ready Form 24Q & cost-center ledgers, and pay salaries from any Indian corporate bank.",
+    metrics: [
+      { label: "Cost Model", value: "Flat Brackets (₹0/extra seat)" },
+      { label: "Bank Payouts", value: "HDFC · ICICI · SBI · Axis NEFT" },
+      { label: "Tax Audit", value: "Form 24Q + Variance Registers" },
+    ],
+    ctaTo: "/pricing",
+    ctaLabel: "Calculate Your Savings",
+  },
+  hr: {
+    label: "HR & Payroll Teams",
+    headline: "Close monthly payroll in 5 minutes—plus ATS, Appraisals & Assets.",
+    summary: "Automate EPF ECR (#~#), ESIC, 28+ state PT slabs, loans, saturation deductions, recruitment pipelines, OKR appraisals, and Full & Final exit settlements.",
+    metrics: [
+      { label: "Payroll Close", value: "5-Min Run + Bulk Payslips" },
+      { label: "Lifecycle", value: "ATS Hiring to F&F Exit" },
+      { label: "Migration", value: "48h Excel / Keka Import" },
+    ],
+    ctaTo: "/payroll",
+    ctaLabel: "Explore Payroll Engine",
+  },
+  it: {
+    label: "IT & Branch Ops",
+    headline: "Connect any biometric device in minutes with BLR1 data residency.",
+    summary: "Zero hardware lock-in across eSSL, Hikvision, ZKTeco, Matrix, and Realtime terminals via Cloud ADMS Push, LAN, or REST API—backed by AES-256 & RBAC.",
+    metrics: [
+      { label: "Hardware", value: "eSSL · Hikvision · ZKTeco · API" },
+      { label: "Hosting", value: "Bengaluru (BLR1) India Cloud" },
+      { label: "Access", value: "Granular RBAC + Asset Ledger" },
+    ],
+    ctaTo: "/attendance",
+    ctaLabel: "See Biometric Support",
+  },
+  employee: {
+    label: "Employees",
+    headline: "Self-service payslips, Form 16, leaves & attendance in one portal.",
+    summary: "Staff download monthly payslips and Form 16 PDFs, submit New/Old Regime tax declarations, clock in via GPS/Wi-Fi, and track leave balances without pinging HR.",
+    metrics: [
+      { label: "Documents", value: "Instant Payslips & Form 16" },
+      { label: "Check-In", value: "GPS Geofence & Wi-Fi Lock" },
+      { label: "Requests", value: "Leave, Regularize & Tickets" },
+    ],
+    ctaTo: "/core-hr",
+    ctaLabel: "View ESS Portal",
+  },
+};
+
 export function HomePage() {
   const { showToast } = useToast();
   const [clockedIn, setClockedIn] = useState(false);
   const [isNewRegime, setIsNewRegime] = useState(true);
   const [auditing, setAuditing] = useState(false);
   const [auditStatus, setAuditStatus] = useState("Auto-computed in 4.2s");
+  const [activeRole, setActiveRole] = useState<RoleKey>("cfo");
   const [ctaEmail, setCtaEmail] = useState("");
   const [ctaError, setCtaError] = useState(false);
   const [confirmedEmail, setConfirmedEmail] = useState("");
@@ -537,6 +594,58 @@ export function HomePage() {
                 <span>{logo.name}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3d. Role-Based Solutions Switcher (CFO / HR / IT / Employees) */}
+      <section className="section-sm" style={{ background: "#FFFFFF", borderBottom: "1px solid var(--border)" }}>
+        <div className="container">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1.25rem", marginBottom: "1.5rem" }}>
+            <div>
+              <div className="editorial-kicker">03 / Built for Every Team</div>
+              <h2 className="section-title" style={{ marginBottom: 0 }}>One platform, tailored to every role</h2>
+            </div>
+            <div className="compare-tabs" role="tablist" aria-label="Solutions by role" style={{ marginBottom: 0 }}>
+              {(Object.keys(ROLE_SOLUTIONS) as RoleKey[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeRole === key}
+                  className={`compare-tab${activeRole === key ? " active" : ""}`}
+                  onClick={() => setActiveRole(key)}
+                >
+                  {ROLE_SOLUTIONS[key].label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="suite-preview-banner" style={{ marginBottom: 0 }}>
+            <div>
+              <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "#7DD3FC", letterSpacing: "0.07em", textTransform: "uppercase" }}>
+                {ROLE_SOLUTIONS[activeRole].label}
+              </span>
+              <h3 style={{ color: "#FFFFFF", fontSize: "clamp(1.35rem, 2.2vw, 1.85rem)", margin: "0.4rem 0 0.6rem", lineHeight: 1.18 }}>
+                {ROLE_SOLUTIONS[activeRole].headline}
+              </h3>
+              <p style={{ color: "rgba(255,255,255,0.74)", fontSize: "0.92rem", lineHeight: 1.55, marginBottom: "1.25rem" }}>
+                {ROLE_SOLUTIONS[activeRole].summary}
+              </p>
+              <Link to={ROLE_SOLUTIONS[activeRole].ctaTo} className="console-pill-btn active" style={{ display: "inline-flex", padding: "0.55rem 1.1rem", textDecoration: "none" }}>
+                {ROLE_SOLUTIONS[activeRole].ctaLabel} &rarr;
+              </Link>
+            </div>
+
+            <div className="kanban-mini-grid">
+              {ROLE_SOLUTIONS[activeRole].metrics.map((m) => (
+                <div key={m.label} className="kanban-mini-col">
+                  <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#7DD3FC", marginBottom: "0.35rem" }}>{m.label}</div>
+                  <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#FFFFFF", lineHeight: 1.4 }}>{m.value}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
