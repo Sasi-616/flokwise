@@ -192,6 +192,32 @@ export const PayrollPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          <div className="obsidian-console" style={{ marginTop: '2.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', letterSpacing: '0.07em' }}>STATUTORY CALENDAR AUTOMATION</div>
+                <h3 style={{ color: '#FFFFFF', fontSize: '1.35rem', marginTop: '0.2rem' }}>Never Miss an Indian Govt. Filing Deadline</h3>
+              </div>
+              <Link to="/docs" className="console-pill-btn active" style={{ textDecoration: 'none' }}>
+                Read Compliance Guides &rarr;
+              </Link>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.85rem' }}>
+              {[
+                { due: '7TH OF MONTH', name: 'Income Tax TDS Deposit', desc: 'Challan 281 & Sec 192 / 194J' },
+                { due: '15TH OF MONTH', name: 'EPF ECR & ESIC Challan', desc: 'TRRN #~# file + 0.75%/3.25%' },
+                { due: '20TH–30TH', name: 'State Professional Tax', desc: 'KA, MH, TN, TG, WB & 23+ states' },
+                { due: 'QUARTERLY / ANNUAL', name: 'Form 24Q & Form 16', desc: 'Part A/B PDFs in Employee ESS' },
+              ].map((d) => (
+                <div key={d.due} style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '0.9rem', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7DD3FC', letterSpacing: '0.05em' }}>{d.due}</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#FFFFFF', margin: '0.3rem 0 0.2rem' }}>{d.name}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)' }}>{d.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </Layout>

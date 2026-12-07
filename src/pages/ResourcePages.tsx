@@ -126,38 +126,120 @@ export const ComparePage: React.FC = () => {
   );
 };
 
-export const DocsPage: React.FC = () => (
-  <Layout>
-    <section className="section" style={{ paddingTop: '4.5rem' }}>
-      <div className="container" style={{ maxWidth: '880px' }}>
-        <span className="pill-badge" style={{ marginBottom: '1rem' }}>DOCUMENTATION &amp; COMPLIANCE GUIDES</span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', marginBottom: '1rem' }}>Flokwise Help Center</h1>
-        <p className="text-lead" style={{ marginBottom: '2.5rem' }}>
-          Step-by-step guides for EPF ECR generation, biometric device push setup, and 48-hour Excel migration.
-        </p>
+const DOC_GUIDES = [
+  {
+    cat: 'payroll',
+    title: '1. Generating & uploading your monthly EPF ECR (#~#) file',
+    body: 'Once payroll is locked in Flokwise, navigate to Statutory -> EPF ECR and click Download ECR (.txt). The file uses the exact EPFO #~# delimiter specification with ₹15,000 statutory wage-cap support and is ready for direct upload to the Unified Shram Suvidha / EPFO Employer Portal.',
+  },
+  {
+    cat: 'payroll',
+    title: '2. ESIC 0.75% + 3.25% calculation & ₹21,000 wage ceiling',
+    body: 'Flokwise automatically checks each employee’s monthly gross salary against the ₹21,000 ESIC threshold (₹25,000 for differently-abled employees), applies 0.75% employee + 3.25% employer contributions, and generates monthly challan sheets.',
+  },
+  {
+    cat: 'payroll',
+    title: '3. Multi-branch State Professional Tax (PT) slabs',
+    body: 'Assign each employee’s primary work state in their profile. Flokwise applies state-specific slabs automatically (₹200/mo in Karnataka & Telangana, ₹300 in February for Maharashtra, half-yearly slabs in Tamil Nadu, and ₹0 in Delhi NCR/Haryana).',
+  },
+  {
+    cat: 'payroll',
+    title: '4. Configuring Loans, Advances & Saturation Deductions',
+    body: 'Issue employee loans or salary advances with fixed monthly EMI recovery, or configure Saturation Deductions (uniforms, asset deposits) that automatically stop once the target recovery amount reaches zero.',
+  },
+  {
+    cat: 'payroll',
+    title: '5. Exporting HDFC, ICICI, SBI & Axis NEFT bulk payout sheets',
+    body: 'After approving payroll, choose your corporate bank template under Bank Payouts to export a checksum-validated NEFT/IMPS batch upload file—no forced current-account migration required.',
+  },
+  {
+    cat: 'attendance',
+    title: '6. Connecting eSSL, ZKTeco & Hikvision biometric devices via ADMS',
+    body: 'Enter your Flokwise Cloud Push URL in your biometric device’s ADMS / Cloud Server settings. Attendance punches stream into Flokwise within 30 seconds and sync directly to shift grace periods, overtime, and LOP.',
+  },
+  {
+    cat: 'core',
+    title: '7. Running Recruitment (ATS) & 1-click hire-to-onboarding',
+    body: 'Publish open roles to your branded career page, collect custom screening answers, schedule interviews, and convert accepted offers straight into active employee profiles with pre-filled salary & KYC checklists.',
+  },
+  {
+    cat: 'migration',
+    title: '8. 48-Hour White-Glove Migration from Excel, Keka, or greytHR',
+    body: 'Export your employee master and YTD payroll register from Excel, Keka, or greytHR. Our Bengaluru onboarding team maps UAN/ESIC/PAN, previous TDS deducted, and historical payslips within 48 hours and runs a rupee-for-rupee dry run before go-live.',
+  },
+];
 
-        <div className="faq-list">
-          <details className="faq-item" open>
-            <summary>1. How to generate and upload your monthly EPF ECR file</summary>
-            <p>Once payroll is locked in Flokwise, navigate to Statutory &rarr; EPF ECR and click Download ECR (.txt). The file uses the exact EPFO #~# delimiter specification and is ready for direct upload to the Unified Shram Suvidha / EPFO Employer Portal.</p>
-          </details>
-          <details className="faq-item">
-            <summary>2. Connecting eSSL, ZKTeco, or Hikvision biometric devices</summary>
-            <p>Enter your Flokwise Cloud Push endpoint in your device ADMS / Cloud Server settings. Attendance punches stream into Flokwise within 30 seconds and map automatically to shift rules and late-mark policies.</p>
-          </details>
-          <details className="faq-item">
-            <summary>3. State Professional Tax (PT) multi-branch setup</summary>
-            <p>Assign each employee&apos;s primary work state in their profile. Flokwise automatically applies state-specific slabs (e.g., ₹200 in Karnataka/Maharashtra, ₹300 in February for Maharashtra, half-yearly slabs in Tamil Nadu).</p>
-          </details>
-          <details className="faq-item">
-            <summary>4. Exporting HDFC, ICICI, SBI &amp; Axis NEFT payout sheets</summary>
-            <p>After approving payroll, choose your corporate bank template under Bank Payouts to export a checksum-validated NEFT/IMPS batch upload file.</p>
-          </details>
+export const DocsPage: React.FC = () => {
+  const [query, setQuery] = useState('');
+  const [cat, setCat] = useState<'all' | 'payroll' | 'attendance' | 'core' | 'migration'>('all');
+
+  const visibleGuides = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return DOC_GUIDES.filter((g) => {
+      const catMatch = cat === 'all' || g.cat === cat;
+      const textMatch = !q || g.title.toLowerCase().includes(q) || g.body.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+  }, [query, cat]);
+
+  return (
+    <Layout>
+      <section className="section" style={{ paddingTop: '4.5rem' }}>
+        <div className="container" style={{ maxWidth: '880px' }}>
+          <span className="pill-badge" style={{ marginBottom: '1rem' }}>DOCUMENTATION &amp; COMPLIANCE GUIDES</span>
+          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', marginBottom: '1rem' }}>Flokwise Help Center</h1>
+          <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
+            Step-by-step guides for EPF ECR generation, biometric ADMS push, saturation deductions, ATS onboarding, and 48-hour migration.
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
+            <input
+              type="search"
+              aria-label="Search documentation guides"
+              className="form-control"
+              placeholder="Search guides (e.g. EPF ECR, biometric, State PT, NEFT, saturation)..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <div className="compare-tabs" style={{ marginBottom: 0 }}>
+              {([
+                { id: 'all', label: 'All Guides (8)' },
+                { id: 'payroll', label: 'Payroll & Statutory' },
+                { id: 'attendance', label: 'Biometric & Attendance' },
+                { id: 'core', label: 'Core HR & ATS' },
+                { id: 'migration', label: '48h Migration' },
+              ] as const).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`compare-tab${cat === t.id ? ' active' : ''}`}
+                  onClick={() => setCat(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="faq-list">
+            {visibleGuides.length === 0 ? (
+              <div className="card" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                No guides matched &ldquo;{query}&rdquo;. Try searching &ldquo;EPF&rdquo;, &ldquo;biometric&rdquo;, or &ldquo;NEFT&rdquo;.
+              </div>
+            ) : (
+              visibleGuides.map((g, i) => (
+                <details key={g.title} className="faq-item" open={i === 0}>
+                  <summary>{g.title}</summary>
+                  <p>{g.body}</p>
+                </details>
+              ))
+            )}
+          </div>
         </div>
-      </div>
-    </section>
-  </Layout>
-);
+      </section>
+    </Layout>
+  );
+};
 
 export const StatusPage: React.FC = () => (
   <Layout>

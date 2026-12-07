@@ -4,6 +4,7 @@ import { ToastProvider } from './components/ToastContext';
 import { Preloader } from './components/Preloader';
 import { ConsentBanner } from './components/ConsentBanner';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { LoginPage, SignupPage } from './pages/AuthPages';
 import {
   ComparePage,
@@ -175,7 +176,7 @@ export const App: React.FC = () => {
           <Route path="/pages/legal/dpa.html" element={<Navigate to="/dpa" replace />} />
 
           {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <ConsentBanner />
       </ToastProvider>
