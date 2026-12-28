@@ -1,0 +1,26 @@
+---
+enable: true
+badge: ""
+title: "The 5 things every <strong>HR Team Needs</strong>"
+items:
+  - image: "/images/flokwise/step-people.png"
+    number: "01"
+    title: "PEOPLE"
+    content: "Keep employee records, departments, branches and reporting managers in one organised employee master."
+  - image: "/images/flokwise/step-attendance.png"
+    number: "02"
+    title: "TIME"
+    content: "Collect punches from biometric devices, GPS and office Wi-Fi, then apply shifts and leave rules."
+  - image: "/images/flokwise/step-payroll.png"
+    number: "03"
+    title: "PAYROLL"
+    content: "Run salaries with attendance already included, publish payslips and download your bank payout file."
+  - image: "/images/flokwise/step-compliance.png"
+    number: "04"
+    title: "COMPLY"
+    content: "Prepare EPF ECR, ESIC, PT and TDS files to upload on each government portal before they are due."
+  - image: "/images/flokwise/step-exit.png"
+    number: "05"
+    title: "SETTLE"
+    content: "Close exits with notice, assets, leave encashment and gratuity gathered into one final settlement."
+---

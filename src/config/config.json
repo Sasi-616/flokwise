@@ -1,0 +1,40 @@
+{
+  "site": {
+    "title": "Flokwise",
+    "base_url": "https://flokwise.in",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.png",
+    "logo": "/images/flokwise/logo.png",
+    "logo_width": "160",
+    "logo_height": "45",
+    "logo_text": "Flokwise"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "contact_form_action": "#",
+    "checklist_form_action": "#",
+    "apply_form_action": "#",
+    "copyright": "&copy; 2026 <strong><a target=\"_blank\" href=\"https://flokwise.in/\">Flokwise</a></strong> by Shanix Digital Technologies. All rights reserved.",
+    "footer_tagline": "Indian payroll, attendance & HR at a flat monthly price.",
+    "footer_email": "support@flokwise.in",
+    "footer_docs_label": "Visit the Help Center",
+    "footer_docs_link": "https://docs.flokwise.in/help-center/"
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Start Free Trial",
+    "link": "https://flokwise.in/signup"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+  "metadata": {
+    "meta_author": "Shanix Digital Technologies",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "Flokwise is an HRMS and payroll platform for Indian companies: attendance, leave, payroll, EPF, ESIC, PT, TDS and Form 16 at a flat monthly price."
+  }
+}

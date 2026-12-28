@@ -1,0 +1,55 @@
+<div
+  class="bg-white/5 rounded-2xl p-8 xl:py-10 border border-border/50 backdrop-blur-sm sticky top-26"
+>
+  <h3 class="text-h4 font-bold text-white mb-8">Discuss your needs</h3>
+
+  <form id="role-form" class="space-y-5">
+    <!-- Name Input -->
+    <div>
+      <input
+        type="text"
+        placeholder="Name"
+        class="form-input w-full"
+        required
+        name="name"
+      />
+    </div>
+
+    <!-- Email Input -->
+    <div>
+      <input
+        type="email"
+        placeholder="Email Address"
+        class="form-input w-full"
+        required
+        name="email"
+      />
+    </div>
+
+    <!-- Requirements -->
+    <div>
+      <textarea
+        placeholder="What would you like to see?"
+        class="form-input rounded-4xl! w-full resize-none"
+        rows="4"
+        required
+        name="requirements"></textarea>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary w-full">Send Request</button>
+    <p id="role-form-status" class="hidden text-sm text-green-400">
+      Your email app should open with the message ready. Press send there, or write to support@flokwise.in.
+    </p>
+  </form>
+</div>
+
+<script>
+  import { mailForm } from "@/lib/mailForm";
+
+  mailForm(
+    document.querySelector<HTMLFormElement>("#role-form"),
+    "Question from the Flokwise website",
+    document.getElementById("role-form-status"),
+  );
+</script>

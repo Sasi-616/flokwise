@@ -1,0 +1,14 @@
+{
+  "main": [
+    {
+      "name": "Flokwise website",
+      "icon": "FaGlobe",
+      "link": "https://flokwise.in/"
+    },
+    {
+      "name": "Flokwise documentation",
+      "icon": "FaBook",
+      "link": "https://docs.flokwise.in/"
+    }
+  ]
+}

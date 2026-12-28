@@ -1,0 +1,118 @@
+.btn {
+  @apply inline-block rounded-full px-8 py-3 font-normal capitalize transition cursor-pointer select-none;
+}
+
+.btn-sm {
+  @apply rounded-sm px-4 py-1.5 text-sm cursor-pointer select-none;
+}
+
+.btn-primary {
+  @apply text-white;
+  background: linear-gradient(
+    0deg,
+    var(--color-primary-light) 0%,
+    var(--color-primary) 100%
+  );
+
+  &:hover {
+    @apply brightness-110;
+    transition: all 0.3s ease;
+    box-shadow: 0px 0px 20px var(--color-primary-light);
+  }
+}
+.btn-outline-primary {
+  @apply border-[1.5px] border-primary text-accent;
+}
+
+.btn-outline {
+  @apply border-[1.5px] border-text text-text-light hover:bg-primary hover:border-primary bg-transparent hover:text-white transition-all duration-300;
+}
+.btn-outline:hover {
+  box-shadow: 0px 0px 15px var(--color-primary);
+}
+
+/* Button interaction states: lift on hover, press on click, ring on keyboard focus */
+.btn {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.08s;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+/* Link button icons. The arrow direction shows what the button does */
+a.btn:not([data-icon="none"])::after {
+  --btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  content: "";
+  display: inline-block;
+  width: 1.125em;
+  height: 1.125em;
+  margin-left: 0.5em;
+  vertical-align: -0.2em;
+  background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / contain no-repeat;
+  mask: var(--btn-icon) center / contain no-repeat;
+  transition: transform 0.25s ease;
+}
+a.btn:hover::after {
+  transform: translateX(4px);
+}
+
+/* Offset the icon width on phones so paired buttons stay on one line */
+@media (max-width: 639px) {
+  a.btn:not([data-icon="none"]) {
+    padding-inline: 1.25rem;
+  }
+  a.btn:not([data-icon="none"])::after {
+    margin-left: 0.35em;
+  }
+}
+
+/* In-page links point down */
+a.btn[href^="#"]::after {
+  rotate: 90deg;
+}
+
+/* Documentation opens another site */
+a.btn[href^="https://docs."]:not([data-icon="none"])::after {
+  --btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E");
+}
+a.btn[href^="https://docs."]:hover::after {
+  transform: translate(2px, -2px);
+}
+
+/* Demo booking */
+a.btn[data-icon="calendar"]::after {
+  --btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 11h16M8 3v5M16 3v5'/%3E%3C/svg%3E");
+}
+a.btn[data-icon="calendar"]:hover::after {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  a.btn::after {
+    transition: none;
+  }
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled),
+  a.btn:hover::after {
+    transform: none;
+  }
+}

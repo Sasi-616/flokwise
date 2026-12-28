@@ -4,3 +4,7 @@ Thumbs.db
 .env.*
 node_modules/
 dist/
+dist-app/
+.astro/
+.wrangler/
+*.tsbuildinfo
