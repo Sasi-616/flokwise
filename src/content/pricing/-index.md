@@ -1,14 +1,14 @@
 ---
 title: "Pricing"
 meta_title: "HR & Payroll Software Pricing in India - Flokwise"
-description: "Flat monthly HR and payroll pricing: Starter ₹1,299, Growth ₹2,999 and Scale ₹5,999 before GST. 14-day free trial, no credit card."
+description: "HR and payroll pricing from ₹2,499 a month before GST, with a published rate for each extra employee. 14-day free trial, no credit card."
 image: ""
 draft: false
 
 page_header:
   badge: "Pricing"
-  title: "Flat Pricing Built For Indian Teams"
-  content: "Start your free 14-day trial. No setup fee. Cancel anytime. Prices exclude 18% GST."
+  title: "Clear Pricing Built For Indian Teams"
+  content: "Start your free 14-day trial. Yearly plans save 10% and include free migration. Prices exclude 18% GST."
 
 toggler:
   monthly_label: "Monthly"
@@ -16,14 +16,17 @@ toggler:
 
 plans:
   - title: "Starter"
-    price: "1,299"
-    yearly_price: "1,039"
+    price: "2,499"
+    yearly_price: "2,249"
+    included: "Includes 25 employees"
+    extra: "60"
+    yearly_extra: "54"
     is_featured: false
     button:
       enable: true
       label: "Start Free Trial"
       link: "https://flokwise.in/signup?plan=starter&billing=monthly"
-    description: "Payroll, compliance and attendance basics for teams of up to 25 employees."
+    description: "Payroll, compliance and attendance basics for small teams."
     features:
       - label: "EPF ECR, ESIC, PT & TDS"
         included: true
@@ -39,15 +42,18 @@ plans:
         included: false
 
   - title: "Growth"
-    price: "2,999"
-    yearly_price: "2,399"
+    price: "5,999"
+    yearly_price: "5,399"
+    included: "Includes 50 employees"
+    extra: "90"
+    yearly_extra: "81"
     is_featured: true
     offer_text: Most Popular
     button:
       enable: true
       label: "Start Free Trial"
       link: "https://flokwise.in/signup?plan=growth&billing=monthly"
-    description: "Complete HRMS, attendance and payroll for teams of up to 100 employees."
+    description: "Complete HRMS, attendance and payroll for growing teams."
     features:
       - label: "Everything in Starter"
         included: true
@@ -56,20 +62,23 @@ plans:
         tooltip: "eSSL, ZKTeco and Hikvision through ADMS."
       - label: "Hiring, Appraisals & Assets"
         included: true
-      - label: "Free 48-Hour Migration"
+      - label: "Free Migration (Yearly Plans)"
         included: true
       - label: "Custom Approval Chains"
         included: false
 
   - title: "Scale"
-    price: "5,999"
-    yearly_price: "4,799"
+    price: "11,999"
+    yearly_price: "10,799"
+    included: "Includes 100 employees"
+    extra: "120"
+    yearly_extra: "108"
     is_featured: false
     button:
       enable: true
       label: "Start Free Trial"
       link: "https://flokwise.in/signup?plan=scale&billing=monthly"
-    description: "Multi-branch control and dedicated support for 101 to 500 employees."
+    description: "Multi-branch control and dedicated support for larger teams."
     features:
       - label: "Everything in Growth"
         included: true
@@ -93,10 +102,12 @@ comparison:
     - label: "Growth"
     - label: "Scale"
   rows:
-    - feature: "Monthly Price (before GST)"
-      values: ["₹1,299", "₹2,999", "₹5,999"]
-    - feature: "Active Employees"
-      values: ["Up to 25", "Up to 100", "101 to 500"]
+    - feature: "Monthly Base Price (before GST)"
+      values: ["₹2,499", "₹5,999", "₹11,999"]
+    - feature: "Employees Included"
+      values: ["25", "50", "100"]
+    - feature: "Each Extra Employee, Monthly"
+      values: ["₹60", "₹90", "₹120"]
     - feature: "Payroll & Statutory Files"
       values: [true, true, true]
     - feature: "NEFT Bank Files"
@@ -112,5 +123,5 @@ comparison:
     - feature: "Multi-Branch & Custom Approvals"
       values: [false, false, true]
     - feature: "Migration"
-      values: ["Self-serve CSV", "Free 48-Hour", "Dedicated Lead"]
+      values: ["Free on yearly", "Free on yearly", "Free on yearly"]
 ---

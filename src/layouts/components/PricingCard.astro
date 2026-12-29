@@ -7,6 +7,9 @@ interface Feature {
 interface Props {
   price: string;
   yearly_price: string;
+  included: string;
+  extra: string;
+  yearly_extra: string;
   title: string;
   is_featured?: boolean;
   offer_text?: string;
@@ -17,6 +20,9 @@ interface Props {
 const {
   price,
   yearly_price,
+  included,
+  extra,
+  yearly_extra,
   title,
   is_featured = false,
   offer_text,
@@ -65,6 +71,9 @@ const {
   </div>
 
   <h3 class="text-h6 text-white mb-5">{title}</h3>
+  <p class="text-white mb-3">
+    {included}, then ₹{extra} a month for each extra (₹{yearly_extra} on yearly)
+  </p>
   <p class="text-text-dark">{description}</p>
 
   {

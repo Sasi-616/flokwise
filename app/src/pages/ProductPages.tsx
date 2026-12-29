@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { IndiaFlag } from '../components/IndiaFlag';
 import { ChevronCircle } from '../components/ChevronCircle';
-import { PricingRoiSection } from '../components/PricingRoiSection';
 import { useToast } from '../components/ToastContext';
 
 /* ==========================================================================
@@ -604,7 +603,7 @@ export const CoreHrPage: React.FC = () => {
               Core HR, Recruitment (ATS), Appraisals, Assets &amp; HR Admin—all included.
             </h1>
             <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
-              Everything from hiring and onboarding to KPIs, goal tracking, awards, asset allocation, internal messenger, and Full &amp; Final exit settlements—under one flat monthly price.
+              Everything from hiring and onboarding to KPIs, goal tracking, awards, asset allocation, internal messenger, and Full &amp; Final exit settlements—in one workspace.
             </p>
             <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
               <Link to="/signup" className="btn btn-dark-cta">
@@ -684,69 +683,6 @@ export const CoreHrPage: React.FC = () => {
 };
 
 /* ==========================================================================
-   4. PRICING PAGE (ROI + Full Module Inclusion Matrix)
-   ========================================================================== */
-export const PricingPage: React.FC = () => (
-  <Layout>
-    <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: 0 }}>
-      <div className="container">
-        <div className="section-header" style={{ marginBlockEnd: 0 }}>
-          <span className="eyebrow">Transparent Flat Pricing</span>
-          <h1 className="section-title">No Per-Seat Penalties as You Grow</h1>
-          <p className="section-subtitle">
-            All plans include 14-day free access, Indian statutory updates, and zero hidden setup fees.
-          </p>
-        </div>
-      </div>
-    </section>
-    <PricingRoiSection showHeader={false} />
-    <section className="section-sm" style={{ background: '#FFFFFF', borderTop: '1px solid var(--border)' }}>
-      <div className="container">
-        <div style={{ maxWidth: '42rem', marginBottom: '2rem' }}>
-          <div className="editorial-kicker">All-Inclusive Flat Brackets</div>
-          <h2 className="section-title">No Hidden Per-Module Upsells</h2>
-          <p className="text-lead">
-            Every core HRMS, payroll, biometric, and statutory module included—compare what is unlocked across each flat bracket.
-          </p>
-        </div>
-
-        <div className="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
-        <div className="matrix-wrap">
-          <table className="matrix-table">
-            <thead>
-              <tr>
-                <th>Module / Capability</th>
-                <th className="col-flokwise">Starter (≤25)</th>
-                <th>Growth (≤100)</th>
-                <th>Scale (101–500)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ['Automated Payroll, EPF ECR, ESIC, PT & Form 16', 'Included', 'Included', 'Included'],
-                ['HDFC / ICICI / SBI / Axis Bank NEFT Batch Files', 'Included', 'Included', 'Included'],
-                ['Loans, Saturation Deductions & Expense Claims', 'Included', 'Included', 'Included'],
-                ['GPS / Wi-Fi Attendance, Leave & ESS Portal', 'Included', 'Included', 'Included'],
-                ['eSSL / ZKTeco / Hikvision Biometric ADMS Sync', 'Add-on', 'Included', 'Included'],
-                ['Recruitment (ATS), Appraisals, OKRs & Assets', 'Core HR', 'Included', 'Included'],
-                ['Multi-Entity Setup & 48h White-Glove Migration', 'Self-serve CSV', 'Included', 'Dedicated IST Lead'],
-              ].map(([feat, s, g, sc]) => (
-                <tr key={feat}>
-                  <td><strong>{feat}</strong></td>
-                  <td className="col-flokwise">{s}</td>
-                  <td><strong>{g}</strong></td>
-                  <td><strong>{sc}</strong></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </Layout>
-);
-
-/* ==========================================================================
    5. DEMO & 48-HOUR MIGRATION PAGE
    ========================================================================== */
 export const DemoPage: React.FC = () => {
@@ -776,7 +712,7 @@ export const DemoPage: React.FC = () => {
               <span className="pill-badge" style={{ marginBottom: '1rem' }}>15-MINUTE LIVE WALKTHROUGH</span>
               <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', marginBottom: '0.85rem' }}>Book a Flokwise Demo</h1>
               <p className="text-lead" style={{ marginBottom: '1.75rem' }}>
-                See how we migrate your Excel, Keka, or greytHR payroll, biometric devices, and YTD tax history in 48 hours at ₹0 migration cost.
+                See how we migrate your Excel, Keka, or greytHR payroll, biometric devices, and YTD tax history in 48 hours, free on annual plans.
               </p>
 
               <div className="timeline-strip">

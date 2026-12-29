@@ -24,7 +24,7 @@ export const NotFoundPage: React.FC = () => (
             Payroll Engine
           </Link>
           <Link to="/pricing" className="btn btn-secondary">
-            Flat Pricing
+            Pricing
           </Link>
           <Link to="/docs" className="btn btn-secondary">
             Help Center

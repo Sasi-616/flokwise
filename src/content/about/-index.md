@@ -7,7 +7,7 @@ draft: false
 
 page_header:
   title: "HR And Payroll Built For <strong>Indian Teams.</strong>"
-  subtitle: "Growing companies shouldn't need separate tools for attendance, payroll and statutory files. Flokwise brings them together at one flat monthly price per headcount bracket."
+  subtitle: "Growing companies shouldn't need separate tools for attendance, payroll and statutory files. Flokwise brings them together with pricing that follows your team size."
   image: "/images/about_hero.png"
 
 stats:
@@ -19,7 +19,7 @@ stats:
       label: "Usual Data Migration"
     - value: "₹0"
       label: "Setup Fee"
-    - value: "20%"
+    - value: "10%"
       label: "Saved On Annual Plans"
 
 our_team:
@@ -47,8 +47,8 @@ core_values:
   subtitle: "One connected platform for people, time and pay, so your team can focus on its work."
   items:
     - logo: "/images/icons/innovation.svg"
-      title: "Flat Pricing"
-      content: "One monthly price per headcount bracket, with no per-seat charges."
+      title: "Clear Pricing"
+      content: "A base price that includes a set number of employees, then one published rate for each extra."
       is_starred: false
     - logo: "/images/icons/security.svg"
       title: "Data Protection"

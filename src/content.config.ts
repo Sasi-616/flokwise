@@ -291,6 +291,9 @@ const pricingCollection = defineCollection({
         title: z.string(),
         price: z.string(),
         yearly_price: z.string(),
+        included: z.string(),
+        extra: z.string(),
+        yearly_extra: z.string(),
         is_featured: z.boolean(),
         offer_text: z.string().optional(),
         button: z.object({

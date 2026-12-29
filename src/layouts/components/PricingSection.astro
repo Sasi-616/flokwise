@@ -57,6 +57,9 @@ const sectionContent = content ?? pricingData.page_header?.content ?? "";
                 <PricingCard
                   price={plan.price}
                   yearly_price={plan.yearly_price}
+                  included={plan.included}
+                  extra={plan.extra}
+                  yearly_extra={plan.yearly_extra}
                   title={plan.title}
                   is_featured={plan.is_featured}
                   offer_text={plan.offer_text}

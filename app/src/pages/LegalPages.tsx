@@ -69,8 +69,8 @@ export const TermsPage: React.FC = () => (
             <p>Flokwise continuously updates tax slabs, EPF/ESIC thresholds, and state Professional Tax rules in line with Union Budgets and state gazette notifications.</p>
           </details>
           <details className="faq-item">
-            <summary>2. Flat Bracket Subscription &amp; GST Billing</summary>
-            <p>Subscriptions are billed per active bracket (Starter, Growth, Scale) plus 18% GST (SAC 998314) via Cashfree Payments. You may cancel or switch plans anytime.</p>
+            <summary>2. Subscription &amp; GST Billing</summary>
+            <p>Each plan (Starter, Growth, Scale) is billed as a base price that includes a set number of employees, a published rate for each additional active employee, and 18% GST (SAC 998314) via Cashfree Payments. You may cancel or switch plans anytime.</p>
           </details>
           <details className="faq-item">
             <summary>3. Data Ownership &amp; Export</summary>

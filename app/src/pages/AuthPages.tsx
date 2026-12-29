@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { IndiaFlag } from '../components/IndiaFlag';
 import { useToast } from '../components/ToastContext';
-import { GST_RATE, PRICING_MAP, type BillingCycle, type PlanKey } from '../data/pricing';
+import { GST_RATE, monthlyCharge, PRICING_MAP, type BillingCycle, type PlanKey } from '../data/pricing';
 
 declare global {
   interface Window {
@@ -221,7 +221,8 @@ export const SignupPage: React.FC = () => {
   const [workEmail, setWorkEmail] = useState('');
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
-  const [teamSize, setTeamSize] = useState('26-100');
+  const [teamSize, setTeamSize] = useState(String((PRICING_MAP[initialPlan] ?? PRICING_MAP.growth).included));
+  const employees = Math.floor(Number(teamSize)) || 0;
   const [officeState, setOfficeState] = useState('Karnataka');
   const [migrateData, setMigrateData] = useState(true);
   const [termsAccepted, setTermsAccepted] = useState(true);
@@ -239,12 +240,13 @@ export const SignupPage: React.FC = () => {
 
   const pricing = useMemo(() => {
     const planObj = PRICING_MAP[selectedPlan];
-    const monthlyRate = billingCycle === 'annual' ? planObj.annual : planObj.monthly;
+    const extraEmployees = Math.max(0, employees - planObj.included);
+    const monthlyRate = monthlyCharge(planObj, billingCycle, employees);
     const subtotal = billingCycle === 'annual' ? monthlyRate * 12 : monthlyRate;
     const gst = Math.round(subtotal * GST_RATE);
     const total = subtotal + gst;
-    return { planObj, monthlyRate, subtotal, gst, total };
-  }, [selectedPlan, billingCycle]);
+    return { planObj, extraEmployees, monthlyRate, subtotal, gst, total };
+  }, [selectedPlan, billingCycle, employees]);
 
   const validateForm = () => {
     const next: Record<string, string> = {};
@@ -253,6 +255,7 @@ export const SignupPage: React.FC = () => {
     if (!workEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
       next.workEmail = 'Enter a valid work email address.';
     }
+    if (employees < 1) next.teamSize = 'Enter how many employees you have.';
     if (!password || password.length < 8) {
       next.password = 'Create a password with at least 8 characters.';
     }
@@ -285,7 +288,7 @@ export const SignupPage: React.FC = () => {
           phone: phone.trim(),
           teamSize,
           officeState,
-          migrateData,
+          migrateData: migrateData && billingCycle === 'annual',
           plan: selectedPlan,
           billingCycle,
         }),
@@ -328,7 +331,7 @@ export const SignupPage: React.FC = () => {
             phone: phone.trim(),
             state: officeState,
             teamSize,
-            migrateData,
+            migrateData: migrateData && billingCycle === 'annual',
           },
         }),
       });
@@ -397,7 +400,7 @@ export const SignupPage: React.FC = () => {
                 Welcome to Flokwise, {companyName}
               </h2>
               <p style={{ fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                Your <strong>{pricing.planObj.name} ({pricing.planObj.bracketLabel})</strong> trial workspace request for <strong>{workEmail}</strong> has been logged. Our Bengaluru onboarding team will email your workspace URL and 48-hour Excel/Keka migration checklist.
+                Your <strong>{pricing.planObj.name} ({pricing.planObj.bracketLabel})</strong> trial workspace request for <strong>{workEmail}</strong> has been logged. Our Bengaluru onboarding team will email your workspace URL and next steps.
               </p>
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <Link to="/payroll" className="btn btn-primary">
@@ -506,13 +509,21 @@ export const SignupPage: React.FC = () => {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
                 <div className="form-group">
-                  <label className="form-label" htmlFor="signup-size">Team Size</label>
-                  <select id="signup-size" className="form-control" value={teamSize} onChange={(e) => setTeamSize(e.target.value)}>
-                    <option value="1-25">1–25 Employees</option>
-                    <option value="26-100">26–100 Employees</option>
-                    <option value="101-500">101–500 Employees</option>
-                    <option value="500+">500+ Employees</option>
-                  </select>
+                  <label className="form-label" htmlFor="signup-size">Number of Employees</label>
+                  <input
+                    id="signup-size"
+                    type="number"
+                    min={1}
+                    step={1}
+                    required
+                    className={`form-control${errors.teamSize ? ' is-error' : ''}`}
+                    value={teamSize}
+                    onChange={(e) => {
+                      setTeamSize(e.target.value);
+                      if (errors.teamSize) setErrors((p) => ({ ...p, teamSize: '' }));
+                    }}
+                  />
+                  {errors.teamSize && <p className="field-error">{errors.teamSize}</p>}
                 </div>
 
                 <div className="form-group">
@@ -543,13 +554,14 @@ export const SignupPage: React.FC = () => {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>Free 48-Hour Data Migration</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Import from Excel, Keka, or greytHR</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>48-Hour Data Migration</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{billingCycle === 'annual' ? 'Free with your annual plan' : 'Free on annual plans. On monthly plans, import by CSV.'}</div>
                 </div>
                 <input
                   id="signup-migration"
                   type="checkbox"
-                  checked={migrateData}
+                  checked={migrateData && billingCycle === 'annual'}
+                  disabled={billingCycle !== 'annual'}
                   onChange={(e) => setMigrateData(e.target.checked)}
                   style={{ width: '18px', height: '18px', accentColor: '#0284C7' }}
                 />
@@ -585,12 +597,12 @@ export const SignupPage: React.FC = () => {
       <aside className="auth-showcase-panel">
         <div className="auth-showcase-content" style={{ maxWidth: '460px' }}>
           <span className="pill-badge" style={{ marginBottom: '1.25rem', background: 'rgba(56,189,248,0.14)', color: '#7DD3FC', borderColor: 'rgba(56,189,248,0.28)' }}>
-            FLAT BRACKET SUMMARY &amp; GST INVOICING
+            PLAN SUMMARY &amp; GST INVOICING
           </span>
 
           <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '1.25rem', padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)', fontWeight: 600 }}>Select Bracket</span>
+              <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)', fontWeight: 600 }}>Select Plan</span>
               <div style={{ display: 'flex', gap: '0.35rem', background: 'rgba(255,255,255,0.08)', padding: '0.25rem', borderRadius: '9999px' }}>
                 {(['monthly', 'annual'] as const).map((cycle) => (
                   <button
@@ -608,7 +620,7 @@ export const SignupPage: React.FC = () => {
                       color: billingCycle === cycle ? '#FFFFFF' : 'rgba(255,255,255,0.72)',
                     }}
                   >
-                    {cycle === 'annual' ? 'Annual (Save 20%)' : 'Monthly'}
+                    {cycle === 'annual' ? 'Annual (Save 10%)' : 'Monthly'}
                   </button>
                 ))}
               </div>
@@ -641,6 +653,12 @@ export const SignupPage: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'rgba(255,255,255,0.72)' }}>Plan</span>
                 <strong id="checkout-plan" style={{ color: '#FFFFFF' }}>{pricing.planObj.name} ({pricing.planObj.bracketLabel})</strong>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: 'rgba(255,255,255,0.72)' }}>Extra Employees</span>
+                <strong id="checkout-extra" style={{ color: '#FFFFFF' }}>
+                  {pricing.extraEmployees} × {formatInr(billingCycle === 'annual' ? pricing.planObj.extraAnnual : pricing.planObj.extraMonthly)}
+                </strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'rgba(255,255,255,0.72)' }}>Billing Cycle</span>

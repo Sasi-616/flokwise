@@ -1,7 +1,7 @@
 ---
 title: "Contact Us"
 meta_title: "Contact Flokwise - Book a Demo or Get Support"
-description: "Contact Flokwise about HR and payroll software for your company, free data migration, a product demo or support."
+description: "Contact Flokwise about HR and payroll software for your company, data migration, a product demo or support."
 image: ""
 draft: false
 

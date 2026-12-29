@@ -17,9 +17,9 @@ interface CompareRow {
 }
 
 const COMPARE_ROWS: CompareRow[] = [
-  { category: 'pricing', feature: 'Pricing Architecture (50 Staff)', flokwise: '₹2,399/mo annual (Growth ≤100)', keka: '₹6,999+ base + ₹100/seat', greythr: '₹3,495/mo + ₹60/seat', zoho: '₹3,750+/mo + per-seat' },
-  { category: 'pricing', feature: 'Extra Seat Fee (Up to Tier Cap)', flokwise: '₹0 (Flat Bracket)', keka: '₹100–₹150 / user / mo', greythr: '₹60–₹90 / user / mo', zoho: '₹75 / user / mo' },
-  { category: 'pricing', feature: 'Data Migration Fee (Excel / Legacy)', flokwise: '₹0 (48-Hr White-Glove)', keka: '₹25,000+ Onboarding Fee', greythr: 'Paid Implementation', zoho: 'Self-serve CSV only' },
+  { category: 'pricing', feature: 'Pricing Architecture (50 Staff)', flokwise: '₹5,399/mo annual (Growth, 50 included)', keka: '₹9,999+/mo (up to 100 staff)', greythr: '₹3,495/mo + ₹60/seat', zoho: '₹3,750+/mo + per-seat' },
+  { category: 'pricing', feature: 'Each Extra Employee', flokwise: '₹60–₹120 / user / mo', keka: '₹90–₹150 / user / mo', greythr: '₹60–₹90 / user / mo', zoho: '₹75 / user / mo' },
+  { category: 'pricing', feature: 'Data Migration Fee (Excel / Legacy)', flokwise: '₹0 on Annual Plans', keka: '₹25,000+ Onboarding Fee', greythr: 'Paid Implementation', zoho: 'Self-serve CSV only' },
   { category: 'pricing', feature: '14-Day Free Trial (No Card)', flokwise: 'Full Sandbox + Support', keka: 'Demo-gated', greythr: 'Limited 7-day trial', zoho: 'Free tier ≤10 staff' },
   { category: 'statutory', feature: 'Auto-Updated Indian Govt. Rules', flokwise: 'Included (Budget + State Slabs)', keka: 'Included', greythr: 'Included', zoho: 'Included' },
   { category: 'statutory', feature: 'One-Click EPF ECR (TRRN Ready)', flokwise: 'Included in Starter', keka: 'Included', greythr: 'Included', zoho: 'Included' },
@@ -54,7 +54,7 @@ export const ComparePage: React.FC = () => {
               FLOKWISE VS KEKA, GREYTHR &amp; ZOHO PAYROLL
             </span>
             <h1 style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)', marginBottom: '1rem' }}>
-              Stop paying per-employee tax on your own growth.
+              See how Flokwise compares for Indian teams.
             </h1>
             <p className="text-lead" style={{ maxWidth: '680px' }}>
               Compare all 18 capabilities across pricing, statutory compliance, biometric attendance, and Indian data residency.
@@ -90,7 +90,7 @@ export const ComparePage: React.FC = () => {
               <thead>
                 <tr>
                   <th>Capability / Module</th>
-                  <th className="col-flokwise">Flokwise (Flat Tier)</th>
+                  <th className="col-flokwise">Flokwise</th>
                   <th>Keka HR</th>
                   <th>greytHR</th>
                   <th>Zoho Payroll</th>
@@ -113,7 +113,7 @@ export const ComparePage: React.FC = () => {
           <div style={{ marginTop: '3rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', background: '#010205', color: '#FFFFFF', padding: '2rem 2.25rem', borderRadius: '1.5rem' }}>
             <div>
               <h2 style={{ color: '#FFFFFF', fontSize: '1.6rem', marginBottom: '0.35rem' }}>Switch from Keka, greytHR, or Excel in 48 hours</h2>
-              <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.95rem' }}>Zero migration fees. Full historical YTD payroll import included.</p>
+              <p style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.95rem' }}>Free migration on annual plans, with full historical YTD payroll import.</p>
             </div>
             <Link to="/signup?plan=growth&billing=annual" className="btn btn-dark-cta">
               Start 14-Day Free Trial
@@ -165,7 +165,7 @@ const DOC_GUIDES = [
   {
     cat: 'migration',
     title: '8. 48-Hour White-Glove Migration from Excel, Keka, or greytHR',
-    body: 'Export your employee master and YTD payroll register from Excel, Keka, or greytHR. Our Bengaluru onboarding team maps UAN/ESIC/PAN, previous TDS deducted, and historical payslips within 48 hours and runs a rupee-for-rupee dry run before go-live.',
+    body: 'Export your employee master and YTD payroll register from Excel, Keka, or greytHR. Our Bengaluru onboarding team maps UAN/ESIC/PAN, previous TDS deducted, and historical payslips within 48 hours and runs a rupee-for-rupee dry run before go-live. This is free on annual plans; monthly plans import by CSV.',
   },
 ];
 

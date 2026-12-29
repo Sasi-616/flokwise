@@ -6,7 +6,7 @@ ceo:
   image: "/images/flokwise/avatar.png"
   name: "Shanix Digital Technologies"
   role: "Makers of Flokwise, Bengaluru"
-letter: '<p><strong class="text-white font-normal">Flokwise is an HRMS and payroll platform built in Bengaluru for growing Indian teams.</strong> Attendance often sits in one machine, leave in another sheet and salaries in a third file, which leaves HR and accounts joining them by hand at the end of every month.</p><br><p>Flokwise keeps those records in one system. Approved attendance, leave, overtime and claims feed the payroll run, and payroll produces the payslips, bank files and statutory files that follow. Pricing is a flat monthly amount for each headcount bracket, so adding a colleague within your bracket does not change the bill.</p>'
+letter: '<p><strong class="text-white font-normal">Flokwise is an HRMS and payroll platform built in Bengaluru for growing Indian teams.</strong> Attendance often sits in one machine, leave in another sheet and salaries in a third file, which leaves HR and accounts joining them by hand at the end of every month.</p><br><p>Flokwise keeps those records in one system. Approved attendance, leave, overtime and claims feed the payroll run, and payroll produces the payslips, bank files and statutory files that follow. Pricing is a base amount that includes a set number of employees, plus one published rate for each extra person.</p>'
 letter_points_title: "Here's how it works:"
 letter_points:
   - "1. Bring In Your Employee Data"

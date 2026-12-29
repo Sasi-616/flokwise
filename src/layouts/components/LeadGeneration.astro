@@ -64,7 +64,7 @@ const { lead_generation } = Astro.props;
                     id="lead-submit"
                     class="btn btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Request Free Migration
+                    Request Migration
                   </button>
                   <div
                     id="lead-form-success"
@@ -88,7 +88,7 @@ const { lead_generation } = Astro.props;
 
   mailForm(
     document.querySelector<HTMLFormElement>("#lead-form"),
-    "Free migration request",
+    "Migration request",
     document.getElementById("lead-form-success"),
   );
 </script>

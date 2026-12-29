@@ -76,7 +76,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="container announcement-inner">
           <span className="announcement-pill">NEW</span>
           <span>
-            Switching from spreadsheets or legacy HR? Get <strong>FREE 48-hour data migration</strong> + 14-day full access.
+            Switching from spreadsheets or legacy HR? Get <strong>FREE 48-hour data migration</strong> on annual plans + 14-day full access.
           </span>
           <Link
             to="/demo"
@@ -310,7 +310,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="footer-brand">
               <img src="/Assets/Logos/Logo.svg" alt="Flokwise" width="132" height="38" style={{ height: "38px", width: "auto" }} />
               <p>
-                Built by Shanix Digital Technologies in Bengaluru for growing Indian teams. Flat-rate payroll, statutory compliance, and attendance without per-seat bloat.
+                Built by Shanix Digital Technologies in Bengaluru for growing Indian teams. Payroll, statutory compliance, and attendance in one place.
               </p>
               <p style={{ marginTop: "1rem", fontSize: "0.85rem", color: "#FFFFFF", display: "flex", alignItems: "center", gap: "0.45rem" }}>
                 <IndiaFlag width={16} height={11} />

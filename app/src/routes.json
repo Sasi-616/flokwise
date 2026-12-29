@@ -13,11 +13,11 @@
   },
   "/demo": {
     "title": "Book a 15-Minute Demo & 48-Hour Migration — Flokwise",
-    "description": "Migrate from Excel, Keka, or greytHR in 48 hours at ₹0 migration cost with full YTD TDS & EPF history."
+    "description": "Migrate from Excel, Keka, or greytHR in 48 hours, free on annual plans, with full YTD TDS & EPF history."
   },
   "/compare": {
     "title": "Flokwise vs Keka, greytHR & Zoho Payroll (18-Point Matrix)",
-    "description": "Detailed side-by-side comparison of flat-bracket pricing, Indian statutory compliance, biometric sync, and support SLAs."
+    "description": "Detailed side-by-side comparison of pricing, Indian statutory compliance, biometric sync, and support SLAs."
   },
   "/docs": {
     "title": "Documentation & Indian Compliance Guides — Flokwise",
@@ -33,7 +33,7 @@
   },
   "/signup": {
     "title": "Start Your 14-Day Free Trial — Flokwise",
-    "description": "Create your Flokwise workspace with zero credit card required or activate an annual bracket with GST invoicing."
+    "description": "Create your Flokwise workspace with zero credit card required or activate an annual plan with GST invoicing."
   },
   "/security": {
     "title": "Security & Bengaluru (BLR1) Data Residency — Flokwise",

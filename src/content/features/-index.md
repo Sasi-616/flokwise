@@ -57,7 +57,7 @@ service_features:
       items:
         - icon: FaBolt
           title: "Migration in 48 Hours"
-          content: "The onboarding team usually moves your payroll data from Excel, Keka or greytHR in this time."
+          content: "The onboarding team usually moves your payroll data in this time. Free on yearly plans."
         - icon: FaBrain
           title: "Approval Chains"
           content: "Send leave, claims and corrections to the right manager, then on to HR or Finance."

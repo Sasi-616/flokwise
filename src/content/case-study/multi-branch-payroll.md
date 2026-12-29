@@ -13,10 +13,10 @@ logo: "/images/flokwise/output-professional-tax.svg"
 company: "Professional Tax"
 
 stats:
-  - value: "₹5,999"
-    label: "Scale plan per month + GST"
-  - value: "500"
-    label: "Employees at most"
+  - value: "₹11,999"
+    label: "Scale base per month + GST"
+  - value: "100"
+    label: "Employees included"
 
 client_info:
   - icon: "/images/icons/careerdevelopment.svg"

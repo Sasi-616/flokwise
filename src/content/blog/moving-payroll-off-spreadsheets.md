@@ -32,7 +32,7 @@ Employees notice a missing leave day quickly. Take closing balances from your cu
 - Leave balances for each employee
 - Outstanding loans and salary advances
 
-> "The onboarding team migrates your employee master, year-to-date payroll, previous TDS and leave balances at no cost, then runs a rupee-for-rupee dry run before you go live." — Flokwise Help Center
+> On yearly plans, the Flokwise onboarding team moves this data for you free of charge and runs a rupee-for-rupee dry run before you go live. On monthly plans, you import it by CSV.
 
 ### Compare Before You Commit
 

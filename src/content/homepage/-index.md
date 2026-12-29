@@ -1,7 +1,7 @@
 ---
 banner:
   title: "All-In-One HR & Payroll Software for <strong>Growing Indian Teams</strong>"
-  content: "Attendance, leave, payroll and statutory files for Indian companies, all in one place and at one flat monthly price per headcount bracket."
+  content: "Attendance, leave, payroll and statutory files for Indian companies, all in one place and with pricing that follows your team size."
   button_primary:
     enable: true
     label: "Start Your 14-day Free Trial"
@@ -21,7 +21,7 @@ main_features:
     - "Scattered Employee Records"
     - "Last-Minute Statutory Files"
     - "Payslips Sent One by One"
-    - "Rising Per-Seat Bills"
+    - "Loans Tracked By Hand"
 
 value_props:
   enable: true
@@ -98,7 +98,7 @@ our_features:
 testimonial_quote:
   enable: true
   title: "We know you didn't start your company to become a full-time <strong>Payroll Clerk</strong>"
-  quote: "Flokwise is an HRMS and payroll platform built for Indian companies. It covers attendance (biometric, GPS and Wi-Fi), leave, payroll, EPF, ESIC, professional tax, TDS, Form 16, NEFT bank files, hiring, appraisals and exits, all at a flat monthly price."
+  quote: "Flokwise is an HRMS and payroll platform built for Indian companies. It covers attendance (biometric, GPS and Wi-Fi), leave, payroll, EPF, ESIC, professional tax, TDS, Form 16, NEFT bank files, hiring, appraisals and exits."
 
 single_testimonial:
   enable: true
@@ -110,7 +110,7 @@ single_testimonial:
     - value: "₹0"
       label: "Setup Fee"
   testimonial:
-    quote: "The onboarding team migrates your employee master, year-to-date payroll, previous TDS and leave balances at no cost, then runs a rupee-for-rupee dry run before you go live."
+    quote: "The onboarding team migrates your employee master, year-to-date payroll, previous TDS and leave balances, then runs a rupee-for-rupee dry run before you go live."
     avatar: "/images/flokwise/avatar.png"
     name: "Flokwise Help Center"
     company: "On switching from Excel, Keka or greytHR"
@@ -156,12 +156,12 @@ integrations:
 
 lead_generation:
   enable: true
-  title: "Free Migration for <strong>Growing Indian Teams</strong>"
-  subtitle: "Switching from Excel, Keka or greytHR? Our onboarding team moves your payroll data for you."
+  title: "Easy Migration for <strong>Growing Indian Teams</strong>"
+  subtitle: "Switching from Excel, Keka or greytHR? Our onboarding team moves your payroll data for you, free with every yearly plan."
   content: |
     Moving payroll in the middle of a financial year means carrying year-to-date salary, tax deducted and leave balances across correctly.
 
-    Request a <strong>FREE</strong> migration and the onboarding team will map your records, usually within 48 hours, and check them with you before you go live.
+    Migration is <strong>FREE</strong> on yearly plans. Send a request and the onboarding team will map your records, usually within 48 hours, and check them with you before you go live.
   list:
     - "<strong>Employee Records:</strong> Your employee master, with UAN, ESIC and PAN details mapped."
     - "<strong>Year-To-Date Payroll:</strong> Salary history, previous TDS and leave balances carried forward."
@@ -169,11 +169,11 @@ lead_generation:
   image: "/images/flokwise/migration.png"
   button:
     enable: true
-    label: "Request Free Migration"
+    label: "Request Migration"
     link: "/contact"
 
 pricing:
   enable: true
-  title: "Flat Monthly <strong>Pricing Plans</strong>"
-  content: "Choose the headcount bracket that fits your team. Prices exclude 18% GST."
+  title: "Simple Monthly <strong>Pricing Plans</strong>"
+  content: "Pay a base price, then a small amount for each extra employee. Prices exclude 18% GST."
 ---
